@@ -7,11 +7,19 @@ public import RamifiedSiegelSeries.Diagonalization
 public import RamifiedSiegelSeries.ExactDegree
 public import RamifiedSiegelSeries.FiniteCoefficient
 public import RamifiedSiegelSeries.FourierLimit
+public import RamifiedSiegelSeries.GenusTheta
+public import RamifiedSiegelSeries.GlobalCompareFricke
+public import RamifiedSiegelSeries.GlobalCompareTwo
 public import RamifiedSiegelSeries.GlobalEllipticGunji
+public import RamifiedSiegelSeries.GlobalFlagPrime
 public import RamifiedSiegelSeries.GlobalGenus
 public import RamifiedSiegelSeries.GlobalHeckeFourier
+public import RamifiedSiegelSeries.GlobalPrimeAutomorphy
+public import RamifiedSiegelSeries.GlobalPrimeEntire
+public import RamifiedSiegelSeries.GlobalPrimeGunji
 public import RamifiedSiegelSeries.GlobalPrimeLevel
 public import RamifiedSiegelSeries.GlobalPrimitiveFE
+public import RamifiedSiegelSeries.GlobalSiegelTwo
 public import RamifiedSiegelSeries.GlobalThetaCount
 public import RamifiedSiegelSeries.GlobalThetaProduct
 public import RamifiedSiegelSeries.GlobalThetaUp
@@ -31,6 +39,7 @@ public import RamifiedSiegelSeries.Regularity
 public import RamifiedSiegelSeries.ScalarRatio
 public import RamifiedSiegelSeries.StableDensity
 public import RamifiedSiegelSeries.TrivialDensity
+public import RamifiedSiegelSeries.TrivialOrdinary
 public import RamifiedSiegelSeries.TrivialReflection
 public import RamifiedSiegelSeries.Uncentered
 public import RamifiedSiegelSeries.ValencyFormula

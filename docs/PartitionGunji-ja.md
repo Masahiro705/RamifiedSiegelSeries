@@ -267,4 +267,4 @@ $
 - [Gunji, On the functional equations of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2306.10696) の Theorems 1.2–1.3 で現れる二次指標の三角基底と反射を扱う。論文の変数を $s_{\rm G}$ とすれば $X=p^{2s_{\rm G}}$ に対応する。
 - [Gunji, Recursion formulas for the Fourier coefficients of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2504.17245) の §2 の行列と Propositions 2.5–2.6 に対応する積表示、さらに Theorem 4.6 に対応する二次指標の次数降下を扱う。再帰の係数は三層の有限和で表す。[HasseGunji](../RamifiedSiegelSeries/HasseGunji.lean) ではさらに Lemma 4.5 の Hasse 不変量による表示と照合する。ここは $X=p^{s_{\rm G}}$ に対応する。
 
-本稿では二次指標の明示行列から局所絡作用素への関係を述べた。整数二重剰余類からの導出、自明指標、種平均、大域級数の収束と次数 1 での函数等式は[大域側の解説](GlobalGunji-ja.md)を参照。第 2 節の積は有限合同条件に対するものである。
+本稿では二次指標の明示行列から局所絡作用素への関係を述べた。整数二重剰余類からの導出、自明指標、種平均、大域級数の収束と次数 1 での函数等式は[大域側の解説](GlobalGunji-ja.md)を、次数 2 の解析接続は[二つの反射による証明](GlobalDegreeTwo-ja.md)を参照。第 2 節の積は有限合同条件に対するものである。

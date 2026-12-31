@@ -1,15 +1,15 @@
 # 素数レベルの Hecke 作用、大域級数と種平均
 
-Lean の名前空間は以下すべて `RamifiedSiegelSeries` の下にある。[局所の分割和と次数降下](PartitionGunji-ja.md)で使った行列がどの代表元から出るかを第 1 節で計算し、第 2 節で大域和の有限素点に作用させる。第 3 節の次数 1 では、上半平面上の古典的な作用も直接計算する。
+Lean の名前空間は以下すべて `RamifiedSiegelSeries` の下にある。[局所の分割和と次数降下](PartitionGunji-ja.md)で使った行列がどの代表元から出るかを第 1 節で計算し、第 2 節で大域和の有限素点に作用させる。第 3 節の次数 1 では、上半平面上の古典的な作用も直接計算する。次数 2 の大域解析接続、函数等式と固有基底については[別稿](GlobalDegreeTwo-ja.md)で証明を追う。
 
 | 対象 | 証明した範囲 |
 | --- | --- |
 | 二重剰余類と行列 | 整数行列による軌道分解、Fourier 係数への作用、奇素数での二次・自明両指標の誘導表現上の全成分 |
 | 大域 Eisenstein 級数 | 全次数の球状成分を用いた構成、明示的な右半平面での収束と正則性、変換則、指定した有限素点での作用 |
-| 解析接続と函数等式 | 次数 1 の重さ 0。レベル 1、自明指標のレベル上げ、二次指標の二つのカスプ |
-| 種平均 | 二元自己双対・二重偶符号による Construction A の階数 8 と 16。楕円テータ級数と全係数 |
+| 解析接続と函数等式 | 次数 1 の重さ 0。レベル 1、自明指標のレベル上げ、二次指標の二つのカスプ。次数 2 ではレベル 1 と奇素数レベル自明指標の 3 成分 |
+| 種平均 | 標準有理二次空間の階数 8・16 の偶ユニモジュラー格子の全種。二元符号の場合は全係数も計算 |
 | 再帰係数 | 任意の奇素数、全次数。Hilbert 記号の可解性判定から二次指標の Hasse 表示まで |
-| 自明指標 | 任意次数の局所積分、函数等式、密度、混合偶奇の行列と一般位置の固有基底 |
+| 自明指標 | 任意次数の局所積分、函数等式、密度、混合偶奇の行列、一般位置の固有基底と次数降下 |
 
 ## 1. 二重剰余類から成分を決める
 
@@ -73,11 +73,11 @@ $$
 
 を与える。整数シンプレクティック群の左作用と直交シンプレクティック群の右作用で不変である。
 
-[GlobalSpherical](../RamifiedSiegelSeries/GlobalSpherical.lean) では絶対値 1 以下の重みつきで、$\Re s>(2n)^n/2$ の絶対収束、内部の縦帯上一様収束、正則性を証明した。整数座標空間全体で優評価した十分条件であり、収束域を最適化していない。
+[GlobalSpherical](../RamifiedSiegelSeries/GlobalSpherical.lean) では絶対値 1 以下の重みつきで、$\Re s>(2n)^n/2$ の絶対収束、内部の縦帯上一様収束、正則性を証明した。整数座標空間全体で優評価した十分条件である。次数 2 ではさらに [GlobalQuadricSum](../RamifiedSiegelSeries/GlobalQuadricSum.lean) の二次関係による数え上げを用いて $\Re s>3/2$ まで示す。
 
 [GlobalPluckerWeight](../RamifiedSiegelSeries/GlobalPluckerWeight.lean) の重みは $\gamma$ における標準切断の値である。`cusp_left` は $\Gamma_0^{(n)}(p)$ に対する変換則を、[GlobalParity](../RamifiedSiegelSeries/GlobalParity.lean) は向きを反転した寄与を与える。無限素点が球状なので、$\chi(-1)=-1$ では両向きが相殺する。この場合に非零の大域級数を得るには無限素点の重さも変更する必要がある。
 
-[GlobalPrimeLevel](../RamifiedSiegelSeries/GlobalPrimeLevel.lean) の `levelAction_quadratic` と `levelAction_trivial` は収束域で $X=p^{2s}$ として、有限素点の切断に第 1 節の平均を施してから大域和を取った結果が、元の大域級数ベクトルに Gunji 行列を掛けたものに等しいと示す。高次でこの作用を実変数への古典的 slash 作用と同一視する比較は残っている。
+[GlobalPrimeLevel](../RamifiedSiegelSeries/GlobalPrimeLevel.lean) の `levelAction_quadratic` と `levelAction_trivial` は収束域で $X=p^{2s}$ として、有限素点の切断に第 1 節の平均を施してから大域和を取った結果が、元の大域級数ベクトルに Gunji 行列を掛けたものに等しいと示す。[GlobalCompareFrame](../RamifiedSiegelSeries/GlobalCompareFrame.lean) で相似変換後の下半分の行の張る格子を飽和させ、整数シンプレクティック行列へ補う。[GlobalCompareMove](../RamifiedSiegelSeries/GlobalCompareMove.lean) ではこれが向き付き Plücker 像上の置換となること、[GlobalCompareHeight](../RamifiedSiegelSeries/GlobalCompareHeight.lean) では高さの変化を示す。従って [GlobalCompareHecke](../RamifiedSiegelSeries/GlobalCompareHecke.lean) の実群上の平均 $U(p)$ について、両指標・全次数で $p^{ns}U(p)\mathbf E=M\mathbf E$ を得る。対応する実 Fricke 変換も[二次指標](../RamifiedSiegelSeries/GlobalCompareFricke.lean)・[自明指標](../RamifiedSiegelSeries/GlobalCompareTrivialFricke.lean)の双方で扱う。
 
 ## 3. 次数 1 の解析接続
 
@@ -137,6 +137,12 @@ $$
 
 [GlobalThetaCount](../RamifiedSiegelSeries/GlobalThetaCount.lean) で $v^tv=4m$ の各殻が有限であることと、$m>0$ の表現数が階数 8 では $240\sigma_3(m)$、階数 16 では $480\sigma_7(m)$ となることを証明する。定数項は 1。具体例は [GlobalThetaExamples](../RamifiedSiegelSeries/GlobalThetaExamples.lean) の `hamming8`、`hamming8Pair`、`d16Code` である。
 
+### 標準有理二次空間で種全体を取る場合
+
+[ThetaRational](../RamifiedSiegelSeries/ThetaRational.lean) で $\mathbf Q^{2k}$ に標準内積を入れ、整双対と一致し偶である加法部分群を与える。自己双対性から有理空間全体を張ることと共通分母の存在を示し、偶数 $N$ を選んで法 $N^2$ の自己双対部分群へ移す。[ThetaUnimodular](../RamifiedSiegelSeries/ThetaUnimodular.lean) で各格子の楕円テータ級数が $k=4,8$ で $E_k$ に一致する。
+
+[GenusTransfer](../RamifiedSiegelSeries/GenusTransfer.lean) は同じ有理二次空間内の任意の加法部分群について、各素数での $\mathbf Z_p$ 包の等長性から偶性・自己双対性を導く。[ThetaVariance](../RamifiedSiegelSeries/ThetaVariance.lean) で法 2 の各類のガウス和の分散を抑え、短い代表元を取り、[ThetaGenerators](../RamifiedSiegelSeries/ThetaGenerators.lean) で生成元の長さと個数に共通の上界を与える。これらの Gram 行列を数えることで等長類の有限性を得る。[GenusTheta](../RamifiedSiegelSeries/GenusTheta.lean) の名前空間 `Elliptic.EvenUnimodular` に、全類を含む商の有限性 `finite_genus`、質量の非零性 `mass_ne`、逆自己同型群位数による平均と $E_k$ の一致 `genusSeries_eq_E` がある。ここで標準内積を持つ有理空間を固定している。
+
 ## 5. Hasse 不変量を用いた再帰係数
 
 $u,v\in\mathbf Z_p^\times$、$\kappa=\chi(-1)$ とする。[HasseHilbert](../RamifiedSiegelSeries/HasseHilbert.lean) は
@@ -153,10 +159,24 @@ $$
 
 局所積分については、[TrivialMeromorphic](../RamifiedSiegelSeries/TrivialMeromorphic.lean) の `siegel_functional_equation` が全 Fourier 指数で共通に使える非零多項式 $D$ と行列多項式 $P$ を与える。収束域で絡積分行列に $D$ を掛けると $P$ になり、分母を払った函数等式と有理型函数等式が従う。[TrivialDensity](../RamifiedSiegelSeries/TrivialDensity.lean) では各成分を階数ごとの有限和と同定し、全成分の和を通常の Siegel 多項式の値および非負整数での双曲型表現密度に結ぶ。
 
+### 自明指標の次数降下
+
+$n=m+1$、$T=T_0\perp\langle\pi^e a\rangle$ とし、$T_0$ は各付値が $e$ 以下の対角形式とする。$t=q^{-\sigma}$、$P_n(\sigma,Y)=\sum_jY^{n-j}S_j(T,\sigma)$ と置く。$P_m$ は $T_0$ の和とする。三層の有限ガウス和で計算した係数を $H$ とすると、[TrivialOrdinary](../RamifiedSiegelSeries/TrivialOrdinary.lean) は全ての $\sigma,Y\in\mathbf C$ で
+
+$$
+\begin{aligned}
+(1-q^{n+1}t^2)P_n(\sigma,Y)+HY P_m(\sigma,Y)
+={}&(1-tY)(1+qtY)P_m(\sigma-1,Y)\\
+&+q^nt^2(Y-1)(Y+q)P_m(\sigma-1,Y/q)
+\end{aligned}
+$$
+
+を証明する。最大付値の重複も許す。補助二次指標はガウス和の評価に用い、級数の指標は自明である。[TrivialDifferences](../RamifiedSiegelSeries/TrivialDifferences.lean) の二段差分と、[TrivialRecursion](../RamifiedSiegelSeries/TrivialRecursion.lean) の固有基底での再帰が Gunji の定理 4.1・4.3 に対応する。後者は各点の穿孔近傍で成り立つ。$Y=1$ では通常の有限 Siegel 多項式への特殊化も得る。
+
 ## 7. 文献との対応と残る範囲
 
-- [Gunji, On the functional equations of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2306.10696) で用いる変数では $X=p^{2s}$。全次数の行列の導出、次数 1 の解析的反射、一般次数の局所反射を区別する。
+- [Gunji, On the functional equations of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2306.10696) で用いる変数では $X=p^{2s}$。全次数の行列の導出、次数 1 および次数 2 自明指標の解析的反射、一般次数の局所反射を区別する。
 - [Gunji, Recursion formulas for the Fourier coefficients of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2504.17245) では $X=p^{s_{\rm G}}$。二次指標の次数降下では Lemma 4.5 の係数と Theorem 4.6 の再帰を結び付けた。
 - [Gunji, On the Fourier coefficients of the Siegel Eisenstein series of odd level and the genus theta series](https://doi.org/10.1016/j.jnt.2022.01.004) の一般の奇レベルの種平均との等式は未証明である。
 
-高次の大域解析接続と函数等式、非球状の無限素点成分、一般の奇素数レベルの種平均、自明指標の次数降下の全体系は残る。局所函数等式や行列の反射だけからこれらを結論していない。
+次数 2 で消滅しない分岐二次指標の大域接続と第二の反射、次数 3 以上の大域解析接続と函数等式、一般の無限素点の重さ、一般の奇レベルの種平均、自明指標の再帰係数と Hasse 不変量による場合分けとの照合は残る。

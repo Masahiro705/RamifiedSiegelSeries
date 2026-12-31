@@ -2,9 +2,9 @@
 
 [![Lean](https://github.com/Masahiro705/RamifiedSiegelSeries/actions/workflows/lean.yml/badge.svg)](https://github.com/Masahiro705/RamifiedSiegelSeries/actions/workflows/lean.yml)
 
-A Lean 4 formalization of the local functional equation of ramified Siegel series in arbitrary positive degree and odd residue characteristic. Mathlib is the only direct dependency.
+A Lean 4 formalization of the local functional equation of ramified Siegel series in arbitrary positive degree and odd residue characteristic. It also proves the global functional equation of the spherical Siegel Eisenstein series in degree two and its three trivial-character cusp components at odd prime level. Mathlib is the only direct dependency.
 
-[大域級数・Hecke 作用・種平均・Hasse 不変量](docs/GlobalGunji-ja.md) · [分割和・局所密度・Gunji の $U(p)$](docs/PartitionGunji-ja.md) · [有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
+[次数 2 の大域解析接続と函数等式](docs/GlobalDegreeTwo-ja.md) · [大域級数・Hecke 作用・種平均・Hasse 不変量](docs/GlobalGunji-ja.md) · [分割和・局所密度・Gunji の $U(p)$](docs/PartitionGunji-ja.md) · [有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
 
 ## Global series and prime-level operators
 
@@ -15,11 +15,16 @@ The [Japanese guide](docs/GlobalGunji-ja.md) specifies the orientations, spectra
 | [Integral double coset](RamifiedSiegelSeries/GlobalHecke.lean), [Fourier coefficients](RamifiedSiegelSeries/GlobalHeckeFourier.lean), [induced action](RamifiedSiegelSeries/GlobalHeckeExpansion.lean) and [eigenbasis](RamifiedSiegelSeries/GlobalHeckePadic.lean) | All degrees. For both characters the local action indexed by the integral representatives is computed on every symplectic element. The eigenbasis uses generic parameters. |
 | [Real-group parabolic sum](RamifiedSiegelSeries/GlobalGroup.lean), [parity](RamifiedSiegelSeries/GlobalParity.lean) and [prime level](RamifiedSiegelSeries/GlobalPrimeLevel.lean) | Absolute convergence and holomorphy for $\Re s > (2n)^n/2$, automorphy and action at the distinguished finite place. |
 | [Analytic continuation and reflection](RamifiedSiegelSeries/GlobalPrimitiveFE.lean), [classical action](RamifiedSiegelSeries/GlobalEllipticGunji.lean) | Degree one. Untwisted and Legendre-twisted series, primitive rows, Gauss and Dirichlet factors, Fricke transform and Gunji's matrices. |
-| [Genus average](RamifiedSiegelSeries/GlobalGenus.lean) and [representation counts](RamifiedSiegelSeries/GlobalThetaCount.lean) | Elliptic theta series of doubly even self-dual Construction A lattices of ranks 8 and 16, within each genus represented in this family. |
-| [Hasse recursion](RamifiedSiegelSeries/HasseGunji.lean) | Both parity cases over every odd prime, using the Hilbert symbol from a p-adic conic. |
-| [Trivial-character local equation](RamifiedSiegelSeries/TrivialMeromorphic.lean) and [density](RamifiedSiegelSeries/TrivialDensity.lean) | Arbitrary positive degree, odd residue characteristic. |
+| [Classical Hecke action](RamifiedSiegelSeries/GlobalCompareHecke.lean), [Fricke](RamifiedSiegelSeries/GlobalCompareFricke.lean) and [trivial Fricke](RamifiedSiegelSeries/GlobalCompareTrivialFricke.lean) | Both characters, all degrees. Saturation of an integral Lagrangian frame identifies the finite-place action with the scaled real average. |
+| [Degree two](RamifiedSiegelSeries/GlobalSiegelCompletion.lean) and [proof guide](docs/GlobalDegreeTwo-ja.md) | Absolute convergence for $\Re s>3/2$, meromorphic continuation, uniqueness and reflection $s\mapsto 3/2-s$ with factors $\xi(2s)\xi(4s-2)$. |
+| [Prime-level equation](RamifiedSiegelSeries/GlobalPrimeEntire.lean) and [Gunji basis](RamifiedSiegelSeries/GlobalPrimeGunji.lean) | Degree two, odd prime, trivial character. All three parabolic sums, matrix and scalar functional equations, and a denominator-free identity. |
+| [Genus average](RamifiedSiegelSeries/GenusTheta.lean) and [representation counts](RamifiedSiegelSeries/GlobalThetaCount.lean) | Full genera of even unimodular lattices in the standard rational spaces of ranks 8 and 16. Explicit shell counts for binary Construction A. |
+| [Hasse recursion](RamifiedSiegelSeries/HasseGunji.lean) | Both parity cases over every odd prime for quadratic-character descent, using the Hilbert symbol from a p-adic conic. |
+| [Trivial-character local equation](RamifiedSiegelSeries/TrivialMeromorphic.lean), [density](RamifiedSiegelSeries/TrivialDensity.lean), [descent](RamifiedSiegelSeries/TrivialOrdinary.lean) and [eigenbasis recursion](RamifiedSiegelSeries/TrivialRecursion.lean) | Arbitrary positive degree, odd residue characteristic. Ties in the largest valuation are allowed. |
 
-The global analytic continuation and functional equation in degree greater than one and the general prime-level genus formula remain open in this project. The higher-degree Hecke computation acts on the finite section in the global sum. A comparison to the real slash action on those same higher-degree series is still needed.
+The degree-two argument uses the two orders of summation over integral flags. Their common completion extends across the central region by [Cauchy integrals on parabolic disks](RamifiedSiegelSeries/GlobalHartogsExtension.lean). Taking a Levi residue recovers the spherical parabolic sum. At prime level the three real Hecke translates give the change of basis to the individual cusps for the trivial character.
+
+For a nontrivial quadratic character in degree two, the [weighted first reflection and residues](RamifiedSiegelSeries/GlobalFlagPrime.lean) are proved. The second reflection for nonvanishing twists, the global analytic continuation in degrees at least three, general archimedean weights and the general odd-level genus formula remain open in this project.
 
 ## Local functional equation
 
