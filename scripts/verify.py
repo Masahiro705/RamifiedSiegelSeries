@@ -54,7 +54,18 @@ def audit(modules):
     require(roots and f"Checked {len(roots)} local declarations" in report, "incomplete audit")
     for theorem in ("P_diff", "G_comm", "L_commute_A", "last_row", "diagonal_polynomial",
                     "M_mul_K", "fourPhiThree_eigen", "M_inversion", "oldG_eq_G", "original_eigen",
-                    "diagonalization", "diagonalization_poch"):
+                    "diagonalization", "diagonalization_poch",
+                    "Full.recurrence", "fullEigen", "fullBlock_commute", "fullM_last",
+                    "raw_regular", "rawMatrix_eq", "rawMatrix_continued",
+                    "raw_eigen", "raw_diagonalization_poch", "raw_inversion", "fullM_even",
+                    "continuedMatrixPoly_reflect", "continuedMatrixPoly_degree",
+                    "continuedCore_diagonalization", "continuedCore_inversion",
+                    "raw_functional_iff", "raw_reverse", "raw_compatibility",
+                    "Local.finite_criterion", "Local.PolarBound.iff_integral_inverse",
+                    "Local.hyperbolic_density", "Local.weightedSum_stable",
+                    "Local.imageSize_power", "Local.stable_degree",
+                    "Local.siegelPolynomial_stable", "Local.density_stable",
+                    "Local.exists_primitive", "Local.stable_density_polynomial"):
         require(roots.get(f"{PACKAGE}.{theorem}") == "thm", f"missing theorem {theorem}")
     public = Counter(k for n, k in roots.items() if n.startswith(PACKAGE + "."))
     print(f"Audited {len(roots)} declarations in {len(loaded)} modules. Public: {dict(public)}",

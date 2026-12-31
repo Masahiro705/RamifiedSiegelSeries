@@ -19,6 +19,8 @@ run_cmd do
       if seen.contains n then continue
       seen := seen.insert n
       let some decl := env.find? n | throwError "missing declaration {n}"
+      if decl.isUnsafe || decl.isPartial then
+        throwError "non-total declaration {n}"
       let kind ← match decl with
         | .thmInfo _ => pure "thm"
         | .defnInfo _ => pure "def"

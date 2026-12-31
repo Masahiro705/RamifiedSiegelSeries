@@ -1,5 +1,10 @@
 module
 
 public import RamifiedSiegelSeries.Diagonalization
+public import RamifiedSiegelSeries.ContinuedReflection
+public import RamifiedSiegelSeries.Regularity
+public import RamifiedSiegelSeries.RawMatrix
+public import RamifiedSiegelSeries.StableDensity
+public import RamifiedSiegelSeries.FiniteEquation
 
-/-! # q-Krawtchouk columns and the even intertwining matrix -/
+/-! # Ramified Siegel series, finite densities and intertwining matrices -/
