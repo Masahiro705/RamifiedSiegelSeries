@@ -64,6 +64,25 @@ $$
 
 [GunjiCRT](../RamifiedSiegelSeries/GunjiCRT.lean) はさらに大域環上の合同条件を扱う。互いに素な有限個のイデアルの冪を法とする表現数と正規化密度は、各法の値の積になる。`gunjiDensity_crt_partition` はその一つの剰余環と $O/\pi^rO$ の同型、係数と行列の対応を入力とし、該当する因子を分割和の母関数に置き換える。
 
+整数環の場合の [PadicModel.congruenceDensity_eventually](../RamifiedSiegelSeries/GunjiInteger.lean) では、剰余環の同型も構成する。任意の奇素数 $p$ を固定し、$\det(C+C^t)\ne 0$ を満たす整数行列 $C$ を取る。格子 $\langle1,p\rangle\perp\langle1,-1\rangle^a$ への表現数を上と同じ規約で $\mathbb Z/N\mathbb Z$ 上で規格化したものを $\delta_N(C,a)$ とすると、十分大きな $r$ で
+
+$
+ \delta_{mp^r}(C,a)=\delta_m(C,a)\sum_{j=0}^n G^{n-j} S_j(C,a+1).
+$
+
+$r$ の下限は $p,C$ だけに依存し、$a\ge 0$ と $p$ に素なすべての正整数 $m$ に共通である。$m$ の素因子が判別式を割っていてもよい。
+
+**次数 2 での確認。** $C=I_2,\ a=1$ とする。[単数型の積公式](../RamifiedSiegelSeries/UnitProduct.lean) に $Y=G,\ \sigma=2$ を入れると $1-(G^2p^{-2})^2=1-p^{-2}$ になる。$p=3$ のとき Fourier 和の $t=0,1,2$ の寄与はそれぞれ $-1/9,0,1$ である。部分和には負の項も現れる。
+
+別途、法 $N$ で四つの一次形式の係数を取り、二つずつ組にして二次形式の三係数の出現数を集計した。次は規格化を点検するための有限計算である。
+
+| $p$ | $N$ | 表現数 | 表現数を $N^5$ で割った値 |
+| --- | --- | --- | --- |
+| 3 | 3 | 216 | $8/9$ |
+| 3 | 9 | 52,488 | $8/9$ |
+| 5 | 5 | 3,000 | $24/25$ |
+| 5 | 25 | 9,375,000 | $24/25$ |
+
 ## 3. Gunji の行列と q-Krawtchouk 基底
 
 $X=q^\sigma$、$Y=q^{n+1}/X$、$Q=q^n$、$u=X^2/q^{n+1}$、$\chi=\omega(-1)$、$\beta^2=\chi/q$ とする。以下の $Y$ は反射後のパラメータである。$p$ 進特殊化では $\beta=G/p$ を選んだ。
@@ -154,6 +173,19 @@ $$
 
 代数的な商の等式には、スペクトルの衝突や分母の零を避ける条件が付く。[GunjiIntegral](../RamifiedSiegelSeries/GunjiIntegral.lean) は実際の絡積分について、$\Re\sigma>n(n+1)/2$ の全域でこの同定を証明する。[GunjiRegular](../RamifiedSiegelSeries/GunjiRegular.lean) は各点の十分小さな除外近傍で必要な条件が同時に成り立つことを示す。
 
+### 3.4 固有値が衝突しても残る等式
+
+例えば $n=2$ のとき、$U_X$ の非対角成分は $(0,2)$ の $\chi(q-1)/q^2$ だけである。対角成分は $1,X/q,X^2/q^3$ で、$X^2=q^3$ で両端の値が一致する。$B_X$ の $(0,2)$ 成分は $-\chi q(q-1)/(X^2-q^3)$ なので、その点で三角基底の公式を用いることはできない。
+
+[polynomial_transfer](../RamifiedSiegelSeries/GunjiCollision.lean) は共通スカラーを取り除いた絡作用素の多項式部分を $K_0(u)$ と書くと、
+
+$
+ (X^n U_{q^{n+1}/X})^t K_0(X^2/q^{n+1})
+ =q^{\tau(n)} K_0(X^2/q^{n+1})U_X^t
+$
+
+を $\mathbb C[X]$ 上の行列等式として証明している。左辺の括弧は各行の $X^i$ を $q^{(n+1)i}X^{n-i}$ に替えた多項式と読む。$X=\sqrt{-1}(k+1)$、$k=0,1,\ldots$ の無限個の点で一般の場合に帰着する。この等式から [raw_transfer_of_domain](../RamifiedSiegelSeries/GunjiDenominators.lean) は、打ち切り和を定義する分母の非消滅だけで第 3.2 節の $U_X$ の等式を得る。極での多項式等式と元の絡作用素の値は区別する。
+
 ## 4. 局所係数と分割和だけの函数等式
 
 $S(s)$ は中心化した標準切断ごとの級数の列とし、
@@ -171,10 +203,68 @@ $$
 
 [gunji_partition_equation](../RamifiedSiegelSeries/GunjiPartition.lean) では各 $S_t$ に佐藤–廣中型分割和を入れた形で、この恒等式と $H_0(-s)\ne0$ を各点の除外近傍で証明する。極で商を直接評価していない。次数ごとの多項式の係数等式は第 1 節の通り、すべての次数で成立する。
 
-## 5. 論文との対応と範囲
+## 5. 反射と二段差から次数降下を導く
+
+[characteristicSeries](../RamifiedSiegelSeries/GunjiCharacteristic.lean) を $E_n(D,\sigma)=B_X S_n(D,\sigma)$ と書く。ここからは中心化する前の $\sigma$ を使う。$n=m+1$ とし、
+
+$
+ C=\operatorname{diag}(\pi^{A_j}\alpha_j)_{j=1}^m,\qquad
+ D_e=\langle\pi^e a\rangle\perp C,\qquad e\ge\max_j A_j
+$
+
+とする。$a,\alpha_j$ は単数で、$A_j$ の並び順は任意でよい。$c_e(\sigma)$ は [gunjiStep](../RamifiedSiegelSeries/GunjiStep.lean) で、[三層の差分係数](../RamifiedSiegelSeries/InsertionDifference.lean) と同じ有限積・有限和である。$w=q^{n+1}/X^2$ と書く。
+
+### 5.1 最大付値の三つの値を比較する
+
+[characteristic_two_step](../RamifiedSiegelSeries/GunjiDifferences.lean) は、$B_X$ の左上部分行列が次数を下げても変わらないことを使って、標準切断の二段差を固有基底に移す。$0\le i<n$ で
+
+$
+ E_{n,i}(D_{e+2},\sigma)-E_{n,i}(D_e,\sigma)
+   =c_e(\sigma) E_{m,i}(C,\sigma).
+$
+
+$i=n$ では左辺は零である。さらに $c_{e+2}=w c_e$ が成り立ち、$X^{e+1}c_e$ は $X^{-1}$ に関する次数 2 以下、定数項が非零の多項式になる。従って $c_e$ は各点で十分小さな除外近傍を取れば非零である。
+
+$\sigma'=n+1-\sigma$ とし、$E_{n,0}(D_e,\sigma)$ と $E_{n,0}(D_e,\sigma')$ をそれぞれ $a_0,b_0$、$e$ から $e+2$ への増分を $c,d$ とする。$g_0=1$ であり、第 4 節の函数等式の $i=0$ から $a_0 b_0$ は $e$ に依存しない。三つの水準で
+
+$
+ a_0b_0=(a_0+c)(b_0+d)
+       =(a_0+c+wc)(b_0+d+w^{-1}d).
+$
+
+この二つの等式から $(w+1)c(w(b_0+d)-b_0)=0$ が出る。低い次数の第 0 成分も非零なので、一般の点で $c\ne0$ である。従って $w(b_0+d)=b_0$、$a_0+c=wa_0$ となる。[three_levels と zeroth_scaling](../RamifiedSiegelSeries/GunjiThreeLevels.lean) がこの消去計算である。
+
+### 5.2 反射後の差分と添字のずれ
+
+次数 $n$ の $\sigma$ と次数 $m$ の $\sigma-1$ は、どちらも $\sigma'$ に移る。そこで $\sigma'$ で二段差を取って上の倍率を代入し、次数 $m$ の函数等式を使う。これが [completed_descent](../RamifiedSiegelSeries/GunjiDescent.lean) である。正規化の変換には [gamma_shift](../RamifiedSiegelSeries/GunjiShift.lean) の
+
+$
+ g_{i+1}(X)(X^2-q^{i+2})=\beta(X^2-q^2)g_i(X/q)
+$
+
+を使う。$E_{m,-1}=E_{m,m+1}=0$ と約束すると、[characteristic_reflected_step](../RamifiedSiegelSeries/GunjiRecursion.lean) は
+
+$
+ X^2 E_{n,i}(D_{e+2},\sigma)-q^{n+1}E_{n,i}(D_e,\sigma)
+  =(X^2-q^{i+1}) E_{m,i-1}(C,\sigma-1)
+$
+
+となる。二つの二段差から $D_{e+2}$ を消去して [characteristic_recursion](../RamifiedSiegelSeries/GunjiRecursion.lean) を得る。
+
+$
+ E_{n,i}(D_e,\sigma)=
+ \frac{(X^2-q^{i+1})E_{m,i-1}(C,\sigma-1)-X^2 c_e(\sigma)E_{m,i}(C,\sigma)}
+ {X^2-q^{n+1}} .
+$
+
+これは $0\le i\le n$、$m=0$、最大付値の重複を含む。等式は各点の除外近傍で成立する。$i=0$ では右辺に一項だけが残り、$i=n$ では 1 になる。証明には局所函数等式と局所差分を用いた。
+
+[PadicModel.siegel_by_descent](../RamifiedSiegelSeries/GunjiTable.lean) は奇素数を与えると、全次数で共通に使える指標と平方根の存在を与える。付値の大きい順に並べて先頭から削除し、次数 0 のベクトル $(1)$ から上式を繰り返す。最後に一度だけ $C_X$ を掛ければ、局所 Jacquet 積分から定めた全標準切断の値が得られる。ここでの再帰は複素数上の数学的定義である。
+
+## 6. 論文との対応と範囲
 
 - [Gunji, On the Fourier coefficients of the Siegel Eisenstein series of odd level and the genus theta series](https://doi.org/10.1016/j.jnt.2022.01.004) の部分密度の問題に対し、第 2 節の格子と指標で有限 Fourier 変換から局所的に証明した。
 - [Gunji, On the functional equations of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2306.10696) の Theorems 1.2–1.3 で現れる二次指標の三角基底と反射を扱う。論文の変数を $s_{\rm G}$ とすれば $X=p^{2s_{\rm G}}$ に対応する。
-- [Gunji, Recursion formulas for the Fourier coefficients of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2504.17245) の §2 の行列と Propositions 2.5–2.6 に対応する積表示を扱う。ここは $X=p^{s_{\rm G}}$ に対応する。
+- [Gunji, Recursion formulas for the Fourier coefficients of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2504.17245) の §2 の行列と Propositions 2.5–2.6 に対応する積表示、さらに Theorem 4.6 に対応する二次指標の次数降下を扱う。再帰の係数は三層の有限和で表し、Lemma 4.5 の Hasse 不変量による表示との照合は含めていない。ここは $X=p^{s_{\rm G}}$ に対応する。
 
-この形式化では二次指標の明示行列を入力とし、それが実際の局所絡作用素と結び付くことを証明した。大域 Hecke 二重剰余類からの行列の導出、大域 Eisenstein 級数の構成・解析接続・函数等式、種平均テータ級数との等式、自明指標の場合、上記の論文にあるすべての再帰公式は範囲に含めていない。第 2 節の積は有限合同条件に対するものである。
+この形式化では二次指標の明示行列を入力とし、それが実際の局所絡作用素と結び付くことを証明した。大域 Hecke 二重剰余類からの行列の導出、大域 Eisenstein 級数の構成・解析接続・函数等式、種平均テータ級数との等式、自明指標の場合は範囲に含めていない。第 2 節の積は有限合同条件に対するものである。

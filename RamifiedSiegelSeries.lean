@@ -8,9 +8,12 @@ public import RamifiedSiegelSeries.ExactDegree
 public import RamifiedSiegelSeries.FiniteCoefficient
 public import RamifiedSiegelSeries.FourierLimit
 public import RamifiedSiegelSeries.GunjiCRT
+public import RamifiedSiegelSeries.GunjiDenominators
+public import RamifiedSiegelSeries.GunjiInteger
 public import RamifiedSiegelSeries.GunjiIntegral
 public import RamifiedSiegelSeries.GunjiPartition
 public import RamifiedSiegelSeries.GunjiSpecialization
+public import RamifiedSiegelSeries.GunjiTable
 public import RamifiedSiegelSeries.MergeSum
 public import RamifiedSiegelSeries.PadicGunji
 public import RamifiedSiegelSeries.PadicScalar
