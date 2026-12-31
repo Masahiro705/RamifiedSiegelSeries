@@ -24,6 +24,9 @@ run_cmd do
       let kind ← match decl with
         | .thmInfo _ => pure "thm"
         | .defnInfo _ => pure "def"
+        | .inductInfo _ => pure "inductive"
+        | .ctorInfo _ => pure "ctor"
+        | .recInfo _ => pure "rec"
         | _ => throwError "unexpected declaration kind for {n}"
       let axioms ← collectAxioms n
       for a in axioms do

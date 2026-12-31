@@ -48,7 +48,7 @@ def audit(modules):
     loaded = set(re.findall(r"^MODULE (\S+)$", report, re.M))
     require(modules == loaded, f"module coverage mismatch: {modules ^ loaded}")
     roots = {}
-    for kind, name in re.findall(r"^ROOT (def|thm) (\S+) ", report, re.M):
+    for kind, name in re.findall(r"^ROOT (def|thm|inductive|ctor|rec) (\S+) ", report, re.M):
         require(name not in roots, f"duplicate root {name}")
         roots[name] = kind
     require(roots and f"Checked {len(roots)} local declarations" in report, "incomplete audit")
@@ -89,6 +89,17 @@ def audit(modules):
                     "Local.siegel_equation_integral", "Local.siegel_functional_equation",
                     "Local.siegel_meromorphic_equation", "Local.siegel_germ_equation",
                     "Local.entryTest_iff", "Local.rawMatrix_edge",
+                    "Local.exists_adjacency", "Local.RamifiedSection.neighbour",
+                    "Local.intertwining_neighbour", "Local.intertwiningMatrix_adjacency",
+                    "Local.intertwiningMatrix_fricke_all", "Local.intertwiningMatrix_fricke",
+                    "Local.rawMatrix_fricke", "Local.fricke_unique",
+                    "Local.intertwiningMatrix_entryTest", "Local.intertwiningMatrix_continuousAt",
+                    "Local.intertwiningMatrix_core", "Local.intertwiningMatrix_raw",
+                    "Local.intertwiningMatrix_diagonalization", "Local.spectral_regular",
+                    "Local.spectral_denominator", "Local.siegel_explicit_polynomial",
+                    "Local.siegel_scalar_equation", "Local.PadicModel.scalar_equation",
+                    "Local.gammaIntegral_eq_finite", "Local.finite_scalar_equation",
+                    "Local.krawtchoukSeries_polynomial", "Local.siegel_ratio_equation",
                     "Local.uncentered_functional_equation", "Local.PadicModel.inverseNorm_eq",
                     "Local.PadicModel.centered_eq", "Local.PadicModel.siegel_equation"):
         require(roots.get(f"{PACKAGE}.{theorem}") == "thm", f"missing theorem {theorem}")
@@ -104,12 +115,25 @@ def inspect_export(filename, roots):
     axioms = set()
     with open(filename, "rb") as stream:
         for raw in stream:
-            if not any(key in raw for key in (b'"in":', b'"def":', b'"thm":', b'"axiom":')):
+            if not any(key in raw for key in (b'"in":', b'"def":', b'"thm":', b'"axiom":', b'"inductive":')):
                 continue
             record = json.loads(raw)
             if "in" in record:
                 part = record.get("str") or record["num"]
                 names[record["in"]] = names[part["pre"]] + (str(part.get("str", part.get("i"))),)
+            # leanexport groups each inductive family with its constructors
+            # and recursors in one record. Check each root individually.
+            if "inductive" in record:
+                family = record["inductive"]
+                for group, kind in (("types", "inductive"), ("ctors", "ctor"), ("recs", "rec")):
+                    for item in family[group]:
+                        name = ".".join(names[item["name"]])
+                        if name in missing:
+                            require(kind == missing.pop(name) and "type" in item
+                                    and item["isUnsafe"] is False, f"invalid {kind} {name}")
+                            if group == "recs":
+                                require(all("rhs" in r for r in item["rules"]),
+                                        f"missing recursor body for {name}")
             for kind in ("def", "thm", "axiom"):
                 if kind not in record:
                     continue

@@ -2,7 +2,7 @@
 
 ## 定理を読む入口
 
-[SiegelMeromorphic.lean](../RamifiedSiegelSeries/SiegelMeromorphic.lean) の `siegel_germ_equation` が中心となる定理である。正次数 $n$、奇剰余標数、導手指数 1 の分岐二次指標を扱う。行ベクトル $S(T,s)=(S_0(T,s),\dots,S_n(T,s))$ に対して
+[SiegelMeromorphic.lean](../RamifiedSiegelSeries/SiegelMeromorphic.lean) の `siegel_germ_equation` が行列版である。全成分を超幾何表示で明示し、各固有列に分解した主定理は [ExplicitEquation.lean](../RamifiedSiegelSeries/ExplicitEquation.lean) の `siegel_scalar_equation` である。正次数 $n$、奇剰余標数、導手指数 1 の分岐二次指標を扱う。行ベクトル $S(T,s)=(S_0(T,s),\dots,S_n(T,s))$ に対して
 
 $$
 \boxed{S(T,-s)\,M(s)=\gamma(T,s)\,S(T,s)}
@@ -12,6 +12,11 @@ $$
 
 | 確認したい内容 | Lean の入口 |
 | --- | --- |
+| 奇素数 $p$ での超幾何公式と全固有列の函数等式 | [PadicModel.scalar_equation](../RamifiedSiegelSeries/PadicScalar.lean) |
+| 絡積分の全成分と対角化 | [intertwiningMatrix_raw, intertwiningMatrix_diagonalization](../RamifiedSiegelSeries/ExplicitEquation.lean) |
+| 明示した共通分母による多項式版 | [siegel_explicit_polynomial](../RamifiedSiegelSeries/ExplicitEquation.lean) |
+| 局所係数の有限和表示と固有列の比 | [finite_scalar_equation](../RamifiedSiegelSeries/FiniteCoefficient.lean) と [siegel_ratio_equation](../RamifiedSiegelSeries/ScalarRatio.lean) |
+| 固有列の式と局所係数の積 | [siegel_scalar_equation](../RamifiedSiegelSeries/ExplicitEquation.lean) と [ScalarEquation](../RamifiedSiegelSeries/FrickeScalar.lean) |
 | 奇素数 $p$ ごとの $\mathbf Q_p$ 上の定理 | [PadicModel.siegel_equation](../RamifiedSiegelSeries/PadicEquation.lean) |
 | 非退化性だけで極を含む全平面の主張を得る | [siegel_germ_equation](../RamifiedSiegelSeries/SiegelMeromorphic.lean) |
 | 級数の変数を $s\mapsto n+1-s$ とした流儀 | [uncentered_functional_equation](../RamifiedSiegelSeries/Uncentered.lean) |
@@ -21,7 +26,7 @@ $$
 | 収束域外の値の一意性 | [siegelSeries_continuation_unique, meromorphic_eq_of_halfplane](../RamifiedSiegelSeries/MatrixLimitUnique.lean) |
 | 次数 1 の Gauss 和および行列成分 | [functional_equation_one, intertwiningMatrix_one](../RamifiedSiegelSeries/WeylRankOne.lean) |
 
-これらの名前空間は `RamifiedSiegelSeries.Local` である。末尾の比較問題以外では、前編の超幾何行列の固有値や可換性を仮定しない。
+これらの名前空間は `RamifiedSiegelSeries.Local` である。第1節から第7節で積分から函数等式を導く。第8節から第11節で前編の超幾何行列と同定し、各固有列の函数等式を得る。
 
 ## 1　変数、符号、測度
 
@@ -211,7 +216,7 @@ $$
 
 [MatrixLimitMeromorphic](../RamifiedSiegelSeries/MatrixLimitMeromorphic.lean) では Mathlib の `MeromorphicOn` を用いる。孤立点では、収束域内の積分値を残せるように代表元を選ぶ。[SiegelMeromorphic](../RamifiedSiegelSeries/SiegelMeromorphic.lean) ではこれらの代表元の選択に依存しない、穴あき近傍上の一致を結論にする。
 
-## 8　何が超幾何公式と一致したか
+## 8　偶奇による消滅と次数 1
 
 $u=z^{-2}=q^{2s}$、$\beta^2=\omega(-1)/q$ とする。
 
@@ -226,20 +231,144 @@ $$
 
 Gauss 和の二乗公式は $A_b(s)A_b(-s)=\beta^2$ を与える。局所係数は $A_b(-s)$ で、全複素数で明示的な等式になる。
 
-**次数 2 以上の一般の非零成分と $\,{}_4\phi_3$ 公式との同定は未証明である。** この比較問題は函数等式の直接証明から分離できる。[IntegralComparison](../RamifiedSiegelSeries/IntegralComparison.lean) では前編の多項式行列 `continuedMatrixPoly` を $H$ とし、
+## 9　階数 1 の Hecke 作用が三重対角行列を与える
+
+ここからは積分で定義した $M(s)$ と前編の $\,{}_4\phi_3$ 行列の全成分を同定する。第6節の作用素 $U$ は有理性を確保するために用いた。今回は剰余体上で別の Hecke 作用を作り、その行列を求める。
+
+$k=O/\pi O$ とし、$v\in k^n\setminus\{0\}$ と $b\in k$ をとる。整数環への持ち上げにも同じ記号を使い、$v^tw=1$ となる整数ベクトル $w$ を選ぶ。最初の非零成分をピボットにすれば、その場所にだけ値を持つ $w$ を取れる。[Neighbour](../RamifiedSiegelSeries/Neighbour.lean) で定義した行列は
 
 $$
- E_{ij}(z)=z^{2\lfloor n/2\rfloor} H_{ij}(z^{-2})
+ K(v,w,b)=\begin{pmatrix}
+ I+(b-1)wv^t&-ww^t\\
+ vv^t&I-vw^t
+ \end{pmatrix}.
 $$
 
-と置いた。`entryTest_iff` は右半平面で前編の正則条件を満たし $D(z)\ne0$ であるパラメータでの一致を、有限個の多項式恒等式
+これはシンプレクティック行列である。$Hf(g)=\sum_{v,b} f(gK(v,w,b))$ と置く。$\Gamma_0(\pi)$ の元の法 $\pi$ での像を $\left(\begin{smallmatrix}a&B\\0&d\end{smallmatrix}\right)$ とすると、総和の添字を
 
 $$
- P_{ij}E_{0n}=D E_{ij}
+ (v,b)\longmapsto(dv,\ b+(dv)^t Bv)
 $$
 
-と同値にする。これを全次数で解けば、既証の q-Krawtchouk 対角化から各固有列に沿った明示的なスカラー等式が得られる。今回の一般次数の $\gamma$ は行列式積分と有理式で与えている。局所定数や Euler 因子による積表示との照合も別の問題である。
+と取り替えられる。新しい代表を $K'$ としたとき、$K'^{-1}hK$ の左下ブロックは法 $\pi$ で零、右下の行列式は $\det d$ と一致する。後者には $v^t u=0$ なら $\det(I+vu^t)=1$ という事実を使う。[OrbitBlock](../RamifiedSiegelSeries/OrbitBlock.lean) と [Orbit](../RamifiedSiegelSeries/Orbit.lean) により $Hf$ は同じレベル、同じ指標の切断となる。
 
-## 9　検証
+$c_i=f(w_i)$ と置く。$v$ の最初の非零成分の位置で場合分けする。
 
-リポジトリ直下で [README の手順](../README.md#reproduction) に従い `python3 scripts/verify.py` を実行する。モジュールの読込範囲と依存バージョンを照合し、補題を含む全宣言の公理依存を監査する。次に全宣言を根として証明本体と推移的依存をエクスポートし、全ての根の存在と公理集合を検査して `con-leche --verified` で再検証する。Lean の直接依存パッケージは Mathlib のみである。
+* 末尾 $i$ 座標の外に非零成分がある $q^n-q^i$ 個の $v$ については、すべての $b$ が $c_{i+1}$ を与える。
+* 末尾 $i$ 座標だけに台を持つ $q^i-1$ 個の $v$ については、$b=0$ が $\omega(-1)c_{i-1}$ を与える。$b\ne0$ は $\bar\omega(b)c_i$ を与えるので、総和で消える。
+
+[Adjacent](../RamifiedSiegelSeries/Adjacent.lean) が個々の値を、[Direction](../RamifiedSiegelSeries/Direction.lean) が個数を、[AdjacentAction](../RamifiedSiegelSeries/AdjacentAction.lean) が総和を扱う。$\varepsilon=\omega(-1)$ と書けば、
+
+$$
+ (Hc)_i=\varepsilon(q^i-1)c_{i-1}+q(q^n-q^i)c_{i+1}.
+$$
+
+両端では存在しない項の係数が零になる。$\beta^2=\varepsilon/q$ とし、$B_\beta=\operatorname{diag}(\beta^i)$ と置くと、前編の三重対角行列 $J$ に対して $HB_\beta=q\beta B_\beta J$ となる。この平方根の選択はどちらでもよい。
+
+$H$ は右平行移動の有限和で、絡積分は左側の積分だから、各項の可積分性から $HA_s=A_sH$ を得る。$s$ と $-s$ の両方で $H$ の座標行列は同じである。[OrbitIntegral](../RamifiedSiegelSeries/OrbitIntegral.lean) と [IntertwinerComparison](../RamifiedSiegelSeries/IntertwinerComparison.lean) はここから $HM(s)=M(s)H$ を導く。超幾何行列にも、前編の可換性と対角変換により同じ関係が成立する。
+
+## 10　Fricke 変換と一意性
+
+$D_\pi=\operatorname{diag}(\pi I,I)$ とし、
+
+$$
+ (\mathcal F f)(g)=f(D_\pi gD_\pi^{-1} w_n)
+$$
+
+と置く。この操作はレベルの上下の対角ブロックを交換する。二次指標が逆元で同じ値を取るので、切断空間が保たれる。座標の順を反転すると
+
+$$
+ (\mathcal F f)(w_i)=\chi_s(-\pi^{-1})^i f(w_{n-i}).
+$$
+
+絡積分で $Y$ を $\pi Y$ に変換することから、$N=n(n+1)/2$ として
+
+$$
+ A_s\mathcal F f=q^N\chi_s(\pi^{-1})^n\mathcal F A_s f.
+$$
+
+[FrickeOperator](../RamifiedSiegelSeries/FrickeOperator.lean) はこの関係を全成分について証明する。とくに第0行は $z=q^{-s}$ に対して
+
+$$
+ M_{0j}(s)=c_j z^{n-j} M_{n,n-j}(s),\qquad
+ c_j=\varepsilon^j q^{N-\lfloor(n+1)(n-j)/2\rfloor}.
+$$
+
+$n-j$ が奇数なら両辺とも零である。[Fricke](../RamifiedSiegelSeries/Fricke.lean) と [FrickeRaw](../RamifiedSiegelSeries/FrickeRaw.lean) で、積分と超幾何表示の双方からこの式を導く。
+
+ここで前編の多項式行列 `continuedMatrixPoly` を $C$ とし、$m=\lfloor n/2\rfloor$ と置く。
+
+$$
+ E_{ij}(z)=z^{2m} C_{ij}(z^{-2}),\qquad d(z)=E_{0n}(z).
+$$
+
+$E$ の各成分は次数 $2m$ 以下の多項式で、超幾何行列は一般の $z$ で $E/d$ である。第6節の $P,D$ を使い、差の分母を払って
+
+$$
+ R_{ij}=P_{ij}d-D E_{ij}
+$$
+
+と置く。$R$ は $H$ と可換、$R_{0n}=0$ で、さらに $R_{0j}=c_j z^{n-j}R_{n,n-j}$ が成り立つ。これらは右半平面の無限個の点で成立するから、多項式の関係式になる。
+
+**第0行と最終行の関係だけで一意性が従う。** $R$ に非零係数があれば、その最小次数を $k$ とする。$j<n$ では $n-j>0$ だから、$R_{0j}$ の第 $k$ 係数は最終行のより低い次数から来る。従って零である。$j=n$ は規格化から零である。第 $k$ 係数行列は $H$ と可換で、第0行が零である。$q(q^n-q^i)\ne0$ が $i<n$ で成り立つので、可換性の第 $i$ 行から第 $i+1$ 行も順に零になる。これは $k$ の取り方に反する。
+
+[FrickeUnique](../RamifiedSiegelSeries/FrickeUnique.lean) は次数についての強帰納法でこの議論を実装し、[EntryIdentity](../RamifiedSiegelSeries/EntryIdentity.lean) で全成分の多項式恒等式を得る。
+
+補助分母 $D$ が消える点も処理する。岩澤分解により、積分の各点で被積分函数のパラメータ依存性は $a b^s$（$b>0$）になる。縦帯内ではその絶対値は両端の絶対値の和で抑えられる。[OrbitContinuity](../RamifiedSiegelSeries/OrbitContinuity.lean) は優収束定理で連続性を示す。[CoreComparison](../RamifiedSiegelSeries/CoreComparison.lean) が $d M=E$ を右半平面の全点に延長し、[SpectralRegular](../RamifiedSiegelSeries/SpectralRegular.lean) が明示公式の分母の非零性を証明する。これで右半平面の全域で $M$ が前編の4つの $\,{}_4\phi_3$ ブロックと一致する。第7節の分母を払った全平面の等式でも $D,P$ を $d,E$ に置き換えられる。
+
+## 11　各固有列のスカラー函数等式
+
+$u=q^{2s}$、$\delta=n\bmod 2$ とする。前編の q-Krawtchouk 行列 $K$ の第 $j$ 列に沿う級数を
+
+$$
+ \mathcal S_j(T,s)=\sum_{i=0}^n K_{ij} S_i(T,s)
+$$
+
+と定める。$(a;b)_r=\prod_{k=0}^{r-1}(1-ab^k)$ として
+
+$$
+ \lambda_0(u)=\beta^n\frac{(q^{-1-\delta}/u;q^{-2})_m}{(q^\delta/u;q^2)_m},
+ \qquad
+ \lambda_j(u)=\lambda_0(u)u^{-j}
+ \frac{(uq^{1-n};q^2)_j}{(q^{1-n}/u;q^2)_j}.
+$$
+
+[ExplicitEquation](../RamifiedSiegelSeries/ExplicitEquation.lean) の `siegel_scalar_equation` は [ScalarEquation](../RamifiedSiegelSeries/FrickeScalar.lean) を結論とする。任意の点の十分小さな穴あき近傍で、同時に
+
+$$
+ \boxed{\lambda_j(u)\mathcal S_j(T,-s)=\gamma(T,s)\mathcal S_j(T,s)}
+ \qquad(0\le j\le n),
+$$
+
+$$
+ \boxed{\gamma(T,s)\gamma(T,-s)=\lambda_0(u)\lambda_0(u^{-1})}
+$$
+
+が成立する。後者は行列の反転公式と $S_n=1$ を組み合わせる。特定の $\mathcal S_j$ が非零であるという仮定は不要である。局所係数とすべての固有値が有理型函数として零でないことも従う。孤立零点を持つ可能性はある。
+
+ここで $\gamma(T,s)$ 自体は、第5節の行列式積分および第7節の最終列から得る有理式で決まる。単独の $\gamma(T,s)$ を標準的な局所定数や Euler 因子の積に分解する計算は含まない。剰余標数 2 についても、前編の有限和安定化と本編の奇剰余標数の函数等式は適用範囲が異なる。
+
+## 12　局所係数の有限和表示と比の函数等式
+
+整数行列 $\pi^h(T+T^t)^{-1}$ が得られる任意の $h$ を使える。第3節の有限和を $W_{T,h+1}$ と書く。[FiniteCoefficient](../RamifiedSiegelSeries/FiniteCoefficient.lean) では
+
+$$
+ \Gamma_h(T,s)=\sum_{i=0}^n
+ M^{\mathrm{hyp}}_{in}(q^{2s})\,W_{T,h+1}(f_{i,-s})
+$$
+
+を定義した。ここで $M^{\mathrm{hyp}}$ は前編の打ち切り級数である。右半平面では第5節の行列式積分と一致する。任意の点の十分小さな穴あき近傍で第11節の各スカラー等式の $\gamma(T,s)$ をこの有限式で置き換えられる。どの固有列の式にも同じ $\Gamma_h$ を使う。
+
+さらに $\mathcal S_j(T,s)$ は $z=q^{-s}$ の次数 $(h+1)n$ 以下の多項式で、定数項が $\beta^n$ である。実際、$i<n$ なら $S_i^*(0)=0$ であり、最後の行では $S_n^*=1$ と $K_{nj}=\beta^n$ になる。$\beta\ne0$ なので各固有列の級数は恒等的に零にはならない。このことを使って [ScalarRatio](../RamifiedSiegelSeries/ScalarRatio.lean) は同じ意味で
+
+$$
+ \boxed{\frac{\mathcal S_j(T,s)}{\mathcal S_0(T,s)}
+ =u^{-j}\frac{(uq^{1-n};q^2)_j}{(q^{1-n}/u;q^2)_j}
+ \frac{\mathcal S_j(T,-s)}{\mathcal S_0(T,-s)}}
+$$
+
+を証明する。局所係数を消去したこの式では、添字 $j$ とスペクトル変数だけから倍率が決まる。分母となる級数の非零性は仮定に含めていない。
+
+## 13　検証
+
+リポジトリ直下で [README の手順](../README.md#reproduction) に従い `python3 scripts/verify.py` を実行する。モジュールの読込範囲と依存バージョンを照合し、補題を含む全宣言の公理依存を監査する。次に全宣言を根として証明本体と推移的依存をエクスポートし、全宣言の収録と公理集合を検査して `con-leche --verified` で再検証する。Lean の直接依存パッケージは Mathlib のみである。

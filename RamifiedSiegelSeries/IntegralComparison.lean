@@ -61,16 +61,16 @@ theorem entryTest_specialize (hq : 1 < q) (hz : z ≠ 0)
   apply mul_right_cancel₀ he
   rw [← eval_mul,H,eval_mul,h i j,mul_assoc,mul_comm _ ((reversedCore _ _ _ _ _).eval z)]
 
-private def badParameters (q : ℝ) (n : ℕ) : ℂ[X] :=
+def badParameters (q : ℝ) (n : ℕ) : ℂ[X] :=
   ∏ k ∈ Finset.range n, (X^2 - C ((q:ℂ) * (q/(q:ℂ)^n) * ((q:ℂ)^2)^k))
 
-private theorem badParameters_ne (hq : 1 < q) (n : ℕ) : badParameters q n ≠ 0 := by
+theorem badParameters_ne (hq : 1 < q) (n : ℕ) : badParameters q n ≠ 0 := by
   have h := Full.nz hq
   refine Finset.prod_ne_zero_iff.mpr fun k _ he => ?_
   have e := congrArg (eval (0:ℂ)) he
   simp [h] at e
 
-private theorem regular_of_eval (hz : z ≠ 0) (he : (badParameters q n).eval z ≠ 0) :
+theorem regular_of_eval (hz : z ≠ 0) (he : (badParameters q n).eval z ≠ 0) :
     Full.Regular q ((z^2)⁻¹*q/(q:ℂ)^n) n := by
   intro k hk h
   rw [badParameters,eval_prod] at he
@@ -81,6 +81,20 @@ private theorem regular_of_eval (hz : z ≠ 0) (he : (badParameters q n).eval z 
   have H := congrArg ((z^2) * ·) (sub_eq_zero.mp h)
   rw [mul_one, mul_inv_cancel_left₀ hz', ← mul_assoc (q:ℂ)] at H
   exact sub_eq_zero.mpr H
+
+theorem polynomial_eq_of_regular {m : ℕ} (hm : 1 < m) (hq : 1 < q) (n : ℕ)
+    {P Q : ℂ[X]} (H : ∀ s : ℂ, (n : ℝ)*(n+1)/2 < s.re + ((n : ℝ)+1)/2 →
+      Full.Regular q ((((m:ℂ)^(-s))^2)⁻¹*q/(q:ℂ)^n) n →
+      P.eval ((m:ℂ)^(-s)) = Q.eval ((m:ℂ)^(-s))) : P = Q := by
+  apply mul_right_cancel₀ (badParameters_ne hq n)
+  apply polynomial_eq_of_halfplane hm n
+  intro s hs
+  rw [eval_mul,eval_mul]
+  by_cases he : (badParameters q n).eval ((m:ℂ)^(-s)) = 0
+  · rw [he,mul_zero,mul_zero]
+  have hz : (m:ℂ)^(-s) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl
+    (Nat.cast_ne_zero.mpr (by omega)))
+  rw [H s hs (regular_of_eval hz he)]
 
 variable {O F : Type*} [CommRing O] [Field F] [Algebra O F] {π : O}
     [IsDomain O] [IsDiscreteValuationRing O] [IsFractionRing O F]

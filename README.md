@@ -34,6 +34,12 @@ The following are entry points in `RamifiedSiegelSeries.Local`.
 
 | Theorem | What it proves |
 | --- | --- |
+| [PadicModel.scalar_equation](RamifiedSiegelSeries/PadicScalar.lean) | Explicit entry formula, polynomial identity and all scalar equations over $\mathbf Q_p$ for every odd prime and positive degree |
+| [intertwiningMatrix_raw, intertwiningMatrix_diagonalization](RamifiedSiegelSeries/ExplicitEquation.lean) | The actual integral equals the four terminating blocks throughout the sufficient half-plane |
+| [siegel_scalar_equation](RamifiedSiegelSeries/ExplicitEquation.lean), [ScalarEquation](RamifiedSiegelSeries/FrickeScalar.lean) | Simultaneous q-Krawtchouk equations and product formula as meromorphic germs |
+| [gammaIntegral_eq_finite, finite_scalar_equation](RamifiedSiegelSeries/FiniteCoefficient.lean) | The individual local coefficient as a finite sum at level $h+1$ |
+| [krawtchoukSeries_polynomial, siegel_ratio_equation](RamifiedSiegelSeries/ScalarRatio.lean) | Constant coefficient $\beta^n$ in every channel and the equation for the ratio to channel zero |
+| [siegel_explicit_polynomial](RamifiedSiegelSeries/ExplicitEquation.lean) | All parameters, with common denominator of degree at most $2\lfloor n/2\rfloor$ in $q^{-s}$ |
 | [PadicModel.siegel_equation](RamifiedSiegelSeries/PadicEquation.lean) | Every odd prime and positive degree, with actual p-adic norm, characters and normalized Borel Haar measure |
 | [siegel_germ_equation](RamifiedSiegelSeries/SiegelMeromorphic.lean) | A common meromorphic matrix and the scalar equation on arbitrary columns, at every point as germs |
 | [siegel_functional_equation, siegel_equation_integral](RamifiedSiegelSeries/SiegelEquation.lean) | Polynomial and integral versions, including absolute integrability |
@@ -45,7 +51,17 @@ The following are entry points in `RamifiedSiegelSeries.Local`.
 | [intertwiningMatrix_support](RamifiedSiegelSeries/WeylParity.lean), [intertwiningMatrix_edge](RamifiedSiegelSeries/MatrixLimitEdge.lean) | Parity and corner normalization of the actual integral matrix |
 | [intertwiningMatrix_one, functional_equation_one](RamifiedSiegelSeries/WeylRankOne.lean) | Identification with the terminating formula in degree one, and a Gauss-sum equation for all parameters |
 
-The proof of the functional equation uses translated ball cancellation and a finite Hecke recurrence. A separate question is whether the integral matrix equals the specific terminating ${}_4\phi_3$ matrix below in every degree. The comparison is proved in degree one. For $n\ge2$, [entryTest_iff](RamifiedSiegelSeries/IntegralComparison.lean) reduces it to polynomial identities. The general comparison and an explicit product evaluation of the determinant integral remain open here. The general level-one theorem assumes that two is a unit. The separate stabilization results allow dyadic input.
+Translated ball cancellation proves the integral equation. A finite Hecke recurrence gives rationality. The [rank-one Hecke action](RamifiedSiegelSeries/AdjacentAction.lean) is tridiagonal and [commutes with the integral matrix](RamifiedSiegelSeries/IntertwinerComparison.lean). The [Fricke transform](RamifiedSiegelSeries/FrickeOperator.lean) relates opposite entries. After subtraction of the terminating matrix and clearing denominators, the first possible nonzero coefficient has zero initial row by reflection and normalization. Commutation then forces every row to vanish. This [uniqueness argument](RamifiedSiegelSeries/FrickeUnique.lean) identifies all entries without evaluating a separate integral for every pair of indices.
+
+For $\beta^2=\omega(-1)/q$, let $\mathcal S_j(T,s)=(S(T,s)K)_j$ in the q-Krawtchouk basis below. Write $\lambda_j(u)$ for the displayed diagonal entry, with $u=q^{2s}$. The scalar identities are
+
+$$
+\lambda_j(u)\mathcal S_j(T,-s)=\gamma(T,s)\mathcal S_j(T,s),
+\qquad
+\gamma(T,s)\gamma(T,-s)=\lambda_0(u)\lambda_0(u^{-1}).
+$$
+
+The individual coefficient $\gamma$ is given by the determinant integral and a rational expression from the last column. A separate factorization of this individual coefficient into standard local constants and Euler factors is outside these results. The level-one equation assumes that two is a unit. The finite stabilization results also allow dyadic input.
 
 ## The finite formulas
 
@@ -165,7 +181,7 @@ lake exe cache get "${imports[@]}"
 python3 scripts/verify.py
 ```
 
-The verification command runs `lake build`, checks revision pins and module coverage, and enumerates every local declaration from the imported Lean environment, including private helper proofs. It rejects unsafe and partial declarations and writes the transitive axiom report to `.lake/axioms.log`. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. It exports all local roots with the bundled `leanexport`, checks that every root has a body and audits every axiom record in the export. Finally it runs the bundled `con-leche --verified` on the entire exported dependency closure. There is no trusted Mathlib shortcut. Compiling just the project requires only `lake build` once the dependency cache is ready.
+The verification command runs `lake build`, checks revision pins and module coverage, and enumerates every local declaration from the imported Lean environment, including private helper proofs. It rejects unsafe and partial declarations and writes the transitive axiom report to `.lake/axioms.log`. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. It exports all local roots with the bundled `leanexport`, checks the bodies of all definitions and proofs, verifies that every inductive type, constructor and recursor appears in the export, and audits all axiom records. Finally it runs the bundled `con-leche --verified` on the entire exported dependency closure. There is no trusted Mathlib shortcut. Compiling just the project requires only `lake build` once the dependency cache is ready.
 
 ```lean
 import RamifiedSiegelSeries
