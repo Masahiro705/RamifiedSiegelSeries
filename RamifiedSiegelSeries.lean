@@ -20,6 +20,7 @@ public import RamifiedSiegelSeries.GlobalPrimeGunji
 public import RamifiedSiegelSeries.GlobalPrimeLevel
 public import RamifiedSiegelSeries.GlobalPrimitiveFE
 public import RamifiedSiegelSeries.GlobalSiegelTwo
+public import RamifiedSiegelSeries.GlobalSiegelUniqueness
 public import RamifiedSiegelSeries.GlobalThetaCount
 public import RamifiedSiegelSeries.GlobalThetaProduct
 public import RamifiedSiegelSeries.GlobalThetaUp
@@ -39,6 +40,7 @@ public import RamifiedSiegelSeries.Regularity
 public import RamifiedSiegelSeries.ScalarRatio
 public import RamifiedSiegelSeries.StableDensity
 public import RamifiedSiegelSeries.TrivialDensity
+public import RamifiedSiegelSeries.TrivialHasse
 public import RamifiedSiegelSeries.TrivialOrdinary
 public import RamifiedSiegelSeries.TrivialReflection
 public import RamifiedSiegelSeries.Uncentered

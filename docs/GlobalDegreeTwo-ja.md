@@ -24,6 +24,8 @@ $$
 | [continued₂_unique](../RamifiedSiegelSeries/GlobalSiegelCompletion.lean) | この剰余類和から出発する有理型接続の芽の一意性。同ファイルに左右の変換則もある |
 | [PrimeTwo.prime_two_functional_equation](../RamifiedSiegelSeries/GlobalPrimeEntire.lean) | 奇素数レベル・自明指標の 3 つの重み付き剰余類和の有理型接続と行列函数等式 |
 | [PrimeTwo.characteristic_germ](../RamifiedSiegelSeries/GlobalPrimeGunji.lean) | 同じ 3 成分を Gunji の固有基底で完成すると反射は $i\leftrightarrow 2-i$ |
+| [QuadraticTwo.quadratic_two_functional_equation](../RamifiedSiegelSeries/FlagQuadraticGunji.lean) | 奇素数レベル・偶二次指標の 3 カスプの大域接続と Gunji の二つの基底での函数等式 |
+| [SiegelPoint.classical_quadratic_equation](../RamifiedSiegelSeries/GlobalSiegelClassical.lean) | 古典変数での剰余類和とその函数等式。同ファイルに自明指標の定理もある |
 
 点での値と芽を区別する。Lean の除算は分母が零でも値を返す。除去可能特異点での極限をその値から読むことはできない。`completed₂_germ` は標準因子を掛けた関数との一致を全点の穿孔近傍で述べる。極の完全な分類はこの定理に含まれない。
 
@@ -146,6 +148,130 @@ $$
  \sum_i C_i(s)=E^*(g,s).
 $$
 
-## 7. 分岐二次指標に対して使える範囲
+## 7. 奇素数レベルの分岐二次指標
 
-[GlobalFlagPrime](../RamifiedSiegelSeries/GlobalFlagPrime.lean) では、平面に標準切断の重みを付けたまま第 3 節の第一の反射まで証明している。留数は重み付きの素数レベル級数になる。非自明な二次指標では、直線を先に固定したときに残る二変数格子の重みに応じて、第二の反射で有限 Fourier 変換が必要になる。今回の球状級数の第二の反射と、自明指標に対する $U$ の 3 本の列による復元だけでは、この場合の大域接続は得られない。$\omega(-1)=-1$ の場合は、球状の無限素点と組み合わせた級数が正の全次数で零になる。
+$\omega$ は $\mathbf Q_p^\times$ 上の指標で、単数上の制限が非自明な二次指標 $\chi$ を法 $p$ で引き戻したものとする。$p$ の値を指定しなくても、整数代表上の重みは同じである。これを [quadratic_lift](../RamifiedSiegelSeries/FlagGunjiActionBase.lean) で確認する。無限素点の重さは 0 とする。$\omega(-1)=-1$ の場合、[levelSeries_odd](../RamifiedSiegelSeries/GlobalFlagPrime.lean) により向きが逆の二項が打ち消し合い、全ての正の次数で級数は零になる。以下は $\omega(-1)=1$、すなわち $p\equiv1\bmod 4$ の場合である。
+
+### 7.1 三つのカスプを四つの旗に分ける
+
+平面の基底を下二行 $(C,D)$ とし、その中の原始直線を $\ell$ とする。$i=\operatorname{rank}_{\mathbf F_p} C$ がカスプの番号である。直線の最初の二座標を $c_\ell$ とし、$c_\ell=0\bmod p$ のときに限り `vertical` と書く。次の四通りで尽きる。
+
+| 記号 | $i$ | `vertical` | 直線を固定したときの重み |
+| --- | --- | --- | --- |
+| $u$ | 2 | 偽 | $w_\ell\chi(t_0)$ |
+| $h$ | 1 | 偽 | $w_\ell\,\mathbf 1_{t_0=0\bmod p}\chi(t_1)$ |
+| $k$ | 1 | 真 | $w_\ell\chi(t_0)$ |
+| $v$ | 0 | 真 | $w_\ell\,\mathbf 1_{t_0=0\bmod p}\chi(t_1)$ |
+
+ここで $t$ は $\ell^\perp/\ell$ の原始整数対に、直線ごとの $\mathrm{SL}_2(\mathbf Z)$ 基底変換を施した座標である。$\chi(0)=0$ とする。[side_split](../RamifiedSiegelSeries/FlagArithmetic.lean) は実際の標準切断からこの表を導く。同一直線上の二つの式の $w_\ell$ は共通である。証明の要点は [隣り合う小行列式の係数の行列式](../RamifiedSiegelSeries/FlagArithmeticIncidence.lean) が符号を除いて非零な座標の平方になることにある。平面を固定したときには [plane_split](../RamifiedSiegelSeries/FlagArithmeticPlane.lean) により、階数 1 の二つの場合を、平面内の原始対の第一座標が法 $p$ で消えるかどうかで判別できる。
+
+### 7.2 二変数格子の Fourier 変換と二つの反射
+
+[FlagBinary](../RamifiedSiegelSeries/FlagBinary.lean) で直線上の二つの完成和を $A(b),B(b)$ とする。$B(b)$ には格子の伸縮を戻す $p^{-b}$ を含める。原始対を取り出すと共通因子は $\pi^{-b}\Gamma(b)L(\chi,2b)$ である。有限 Fourier 変換と Poisson 和公式は
+
+$$
+ G A(1-b)=p^{2b} B(b),\qquad G^2=p,\qquad
+ G=\sum_{t\bmod p}\chi(t)e^{2\pi it/p}
+$$
+
+を与える。[一様評価](../RamifiedSiegelSeries/FlagBinaryStrip.lean) により、$1-m\le\Re b\le m$ の帯で二つの絶対値を、格子の形に依存しない定数と通常の完成 Epstein 和の $m$ での値の積で抑えられる。これを [外側の和](../RamifiedSiegelSeries/FlagSums.lean) に適用して第 3 節と同じ管状領域での正則性を得る。
+
+平面側で $h+k$ に加えて、第一座標を $p$ の倍数に制限した指数 $p$ の部分格子の和を使う。原始座標の第一成分が $p$ の倍数でなくても、ベクトル全体を $p$ 倍したものはこの格子に入る。その寄与が $p^{-2a}$ である。格子を再び共体積 1 にすれば、共通因子を除いた二つの和は
+
+$$
+ P=h+k,\qquad D=p^{-a}h+p^a k
+$$
+
+となる。[exchange_cells](../RamifiedSiegelSeries/FlagQuadraticOverlap.lean) は両順序での和の一致を、完成因子と極を払う因子を含めて示す。
+
+第 4 節と同じ $x=a+b-1,\ y=b-\tfrac12$ とし、$u_0=x-y,\ v_0=x+y$ と置く。$\delta(t)=p^{-t}-p^{1+t}$ とする。反射を整理する鍵は
+
+$$
+ \sqrt p(1+p)D-p(p^{u_0}+p^{-u_0})P
+ =\delta(u_0)(h-pk).
+$$
+
+左辺は完成後の $a\mapsto1-a$ に対する対称性が読み取れる。[middle_eq](../RamifiedSiegelSeries/FlagQuadraticFactors.lean) のこの計算では $\delta$ による除算が要らない。四成分を次の二組に並べる。
+
+$$
+ \bigl(G(h+k),\,u+pv\bigr),\qquad
+ \bigl(G\delta(u_0)(h-pk),\,\delta(v_0)(u-p^2v)\bigr).
+$$
+
+初期領域で上の文字を原始旗の重み付き和と読んだとき、各組の共通因子は、向きに由来する $1/2$ を含めて
+
+$$
+ \tfrac12 p^{x+y} Z(x-y)Z(x+y)W(x)W(y),\qquad
+ W(t)=\Lambda(\chi,1+2t)
+$$
+
+となる。$\Lambda(\chi,z)=\pi^{-z/2}\Gamma(z/2)L(\chi,z)$ は導手の冪を含まない Mathlib の `completedLFunction` とする。[平面表示と直線表示](../RamifiedSiegelSeries/FlagQuadraticCharts.lean) で、交換 $x\leftrightarrow y$ は各成分を保ち、$y\mapsto-y$ は各組の二成分を交換する。従って $(x,y)\mapsto(-y,-x)$ は各成分を保つ。[二成分の貼り合わせ](../RamifiedSiegelSeries/FlagTwin.lean) と [積分による延長](../RamifiedSiegelSeries/FlagTwinExtension.lean) を経て、この対称性が全域で成立する。
+
+### 7.3 留数と三成分の復元
+
+$r=3/2-s,\ t=2s-3/2$ とし、
+
+$$
+ N(s)=p^t W(s-1)W(s-\tfrac12)Z(t)
+$$
+
+と書く。元の標準切断による級数を $E_i=E_i(g,s)$ とする。[留数の計算](../RamifiedSiegelSeries/FlagQuadraticResidue.lean) は、次の三式がそれぞれ $s\leftrightarrow r$ で不変な整関数に延長されることを示す。
+
+$$
+ M=N E_1,\qquad P_+=N(E_2+p E_0),\qquad
+ P_-=N\delta(t)(E_2-p^2 E_0).
+$$
+
+最初の式では $G$ を除いた。$\Re s>3/2$ で $N(s)\delta(t)\ne0$ を証明し、$E_0=(P_+-P_-/\delta(t))/((p+p^2)N)$、$E_2=(pP_++P_-/\delta(t))/((1+p)N)$ と復元する。[continued_hasSum](../RamifiedSiegelSeries/FlagQuadraticContinuation.lean) は各成分について、元の剰余類和がこの値に収束することを示す。
+
+### 7.4 Gauss 和の符号と標準完成
+
+$G^2=p$ だけでは標準完成に移るときの符号が残る。$p=4j+1$ とし、$T\to+\infty$ で
+
+$$
+ \frac{\theta(2/p+i/(p^2T))}{\sqrt T}
+$$
+
+を二通りに評価する。[剰余類に分けた和](../RamifiedSiegelSeries/FlagQuadraticGaussLimit.lean) の極限は $G$ である。一方、[テータ函数の反転と偶数平行移動](../RamifiedSiegelSeries/FlagQuadraticCusp.lean) で引数を $2j/p+iT$ に移す。[各平方根の主値の極限](../RamifiedSiegelSeries/FlagQuadraticGaussSign.lean) から $G=+\sqrt p$ となる。この符号と原始 Dirichlet $L$ 函数の函数等式により
+
+$$
+ N(s)=\bigl[p^{s-3/2}W(s-1)d(t)\bigr]\,D_\chi(s),\qquad
+ D_\chi(s)=p^s\Lambda(\chi,2s)\xi(4s-2)
+$$
+
+の角括弧内が反射で不変になる。因子の積の等式は芽として使う。[standard_cross](../RamifiedSiegelSeries/FlagQuadraticStandard.lean) に符号の仮定はない。
+
+$X=p^{2s},\ Y=p^{2r},\ \epsilon=p^{-1/2}$ とする。$\delta(t)=p^{-3/2}(Y-pX)$ である。[gunji_reversal](../RamifiedSiegelSeries/FlagGunjiMatrix.lean) に三つの不変式を入れ、[quadratic_two_functional_equation](../RamifiedSiegelSeries/FlagQuadraticGunji.lean) は全ての点の穿孔近傍で
+
+$$
+ \begin{aligned}
+ V(s)&=D_\chi(s)\mathbf E_p(s),&
+ V(r)&=\mathcal R(p,X,Y,1,\epsilon)V(s),\\
+ C_i(s)&=\gamma_i(p,X,\epsilon)(B(p,X,1)V(s))_i,&
+ C_i(r)&=C_{2-i}(s)
+ \end{aligned}
+$$
+
+を与える。$\mathcal R$ は既存の `Gunji.reflection` である。同じ固有成分には $X U(p) C_i=X^i p^{-i(i+1)/2}C_i$ が成り立つ。ここでの $U(p)$ は実群上の対称行列による平均である。
+
+## 8. 古典的な上半空間、二重剰余類と一意性
+
+[SiegelPoint](../RamifiedSiegelSeries/GlobalSiegelPoint.lean) は任意次数の $Z=X_0+iY_0$ を、実対称行列 $X_0$ と正定値実行列 $Y_0$ で与える。$T=\sqrt{Y_0}$ を使い
+
+$$
+ g_Z=\begin{pmatrix} T & X_0 T^{-1}\\0&T^{-1}\end{pmatrix}
+$$
+
+とする。[実群からの射影](../RamifiedSiegelSeries/GlobalSiegelProject.lean)、[分数線形作用](../RamifiedSiegelSeries/GlobalSiegelAction.lean)、[分母のコサイクルと虚部の変換](../RamifiedSiegelSeries/GlobalSiegelCocycle.lean) を証明した。$\gamma$ の下半分を $(C,D)$ とすると、[classical_term](../RamifiedSiegelSeries/GlobalSiegelDenominator.lean) により各項は
+
+$$
+ V(\gamma,g_Z)^{-s}=\frac{(\det Y_0)^s}{|\det(CZ+D)|^{2s}}.
+$$
+
+次数 2 の [classical_quadratic_equation と classical_trivial_equation](../RamifiedSiegelSeries/GlobalSiegelClassical.lean) ではこの項に有限素点の重みを掛けた剰余類和から出発する。どちらも元の和の `HasSum`、有理型接続、標準完成後のカスプ行列と固有基底での反射を含む。
+
+[GlobalSiegelHeckeMatrix](../RamifiedSiegelSeries/GlobalSiegelHeckeMatrix.lean) では、任意に選んだ左剰余類代表系 $r$ に対する `GlobalHecke.operator` と Gunji の行列の関係 $X U_r\mathbf E_p=M\mathbf E_p$ を両指標で証明した。収束域で代表の変更を済ませ、有限和を有理型接続する。行列上の関数に拡張する `onDomain` は上半空間の外で零とした。実際の評価点はすべて上半空間に入る。
+
+[leading_two](../RamifiedSiegelSeries/FlagIndependence.lean) は、各カスプの方向へ実対角成分を伸ばして主項を正規化したときの極限を $\delta_{ij}$ と同定する。従って $\Re s>3/2$ で三成分は一次独立である。さらに $s=2$ で評価行列が正則になる三点を固定する。その行列式は恒等的に零ではない有理型関数なので、どの点の穿孔近傍でも三成分を分離できる。[GlobalSiegelUniqueness](../RamifiedSiegelSeries/GlobalSiegelUniqueness.lean) は、全ての古典変数 $Z$ について函数等式を満たす行列の芽が一意であることと、$Z\mapsto-(pZ)^{-1}$ に対する Fricke 変換則を示す。
+
+これらは [Gunji の函数等式](https://arxiv.org/abs/2306.10696) の次数 2・重さ 0 に対応する。次数 3 以上の大域接続、一般の重さ、極の完全な分類はここには含めていない。

@@ -6,9 +6,9 @@ Lean の名前空間は以下すべて `RamifiedSiegelSeries` の下にある。
 | --- | --- |
 | 二重剰余類と行列 | 整数行列による軌道分解、Fourier 係数への作用、奇素数での二次・自明両指標の誘導表現上の全成分 |
 | 大域 Eisenstein 級数 | 全次数の球状成分を用いた構成、明示的な右半平面での収束と正則性、変換則、指定した有限素点での作用 |
-| 解析接続と函数等式 | 次数 1 の重さ 0。レベル 1、自明指標のレベル上げ、二次指標の二つのカスプ。次数 2 ではレベル 1 と奇素数レベル自明指標の 3 成分 |
+| 解析接続と函数等式 | 次数 1 の重さ 0。レベル 1、自明指標のレベル上げ、二次指標の二つのカスプ。次数 2 ではレベル 1 と奇素数レベル自明指標・偶二次指標の各 3 成分 |
 | 種平均 | 標準有理二次空間の階数 8・16 の偶ユニモジュラー格子の全種。二元符号の場合は全係数も計算 |
-| 再帰係数 | 任意の奇素数、全次数。Hilbert 記号の可解性判定から二次指標の Hasse 表示まで |
+| 再帰係数 | 任意の奇素数、全次数。対角形式で Hilbert 記号の可解性判定から自明・二次両指標の Hasse 表示まで |
 | 自明指標 | 任意次数の局所積分、函数等式、密度、混合偶奇の行列、一般位置の固有基底と次数降下 |
 
 ## 1. 二重剰余類から成分を決める
@@ -173,10 +173,39 @@ $$
 
 を証明する。最大付値の重複も許す。補助二次指標はガウス和の評価に用い、級数の指標は自明である。[TrivialDifferences](../RamifiedSiegelSeries/TrivialDifferences.lean) の二段差分と、[TrivialRecursion](../RamifiedSiegelSeries/TrivialRecursion.lean) の固有基底での再帰が Gunji の定理 4.1・4.3 に対応する。後者は各点の穿孔近傍で成り立つ。$Y=1$ では通常の有限 Siegel 多項式への特殊化も得る。
 
+### 自明指標の Hasse 表示
+
+奇素数 $p$ で $q=p$ とする。[TrivialHasseMatrix](../RamifiedSiegelSeries/TrivialHasseMatrix.lean) は、サイズ $r$ の対角行列 $D$ について
+
+$$
+ d_D=v_p((-4)^{\lfloor r/2\rfloor}\det D),\qquad
+ \zeta_D=\left(\prod_{i\le j}(D_{ii},D_{jj})_p\right)
+ (\det D,(-1)^{\lfloor r/2\rfloor}\det D)_p
+$$
+
+を用いる。$\chi_D$ は $d_D$ が奇数のとき 0、偶数のとき $(-4)^{\lfloor r/2\rfloor}\det D$ の単元部分の Legendre 記号とする。以下では $R$ を $T_0$ に付値 $e$ の対角成分を加えた次数 $n$ の行列とする。Lean の `raiseForm` では加えた成分は先頭にある。`conicInvariant_move` はこの移動で符号が変わらないことを示す。
+
+$z=\sqrt p,\ W=z^n p^{-\sigma}$ と書くと、`matrixStep` の定義は
+
+$$
+ H=\begin{cases}
+ \displaystyle \zeta_{T_0}z^{d_{T_0}}(zW)^{e+2-(d_R\bmod 2)}
+ \frac{(1-W^2)(1-\chi_R/(z^2W))}{1-\chi_R W}
+ & (n\ \text{偶数}),\\[6pt]
+ \displaystyle -\zeta_R z^{d_R} W^{e+2-(d_{T_0}\bmod 2)}
+ \frac{(1-(zW)^2)(1-\chi_{T_0}z/W)}{1-\chi_{T_0}zW}
+ & (n\ \text{奇数}).
+ \end{cases}
+$$
+
+[付値の偶奇による分解](../RamifiedSiegelSeries/TrivialHasseBlocks.lean) から、三層の和に現れる符号を $\zeta$ に置き換える。[regularStep_mul](../RamifiedSiegelSeries/TrivialHasseFormula.lean) は全ての $\sigma$ で、整関数表示 `regularStep` に上式の分母を掛けると分子に一致することを示す。分母が消える点での値はこの整関数表示で読む。
+
+[TrivialHasse](../RamifiedSiegelSeries/TrivialHasse.lean) では `two_step` が標準基底と固有基底の両方で $e\mapsto e+2$ の差を全成分で計算し、`rank_descent` が上記の母関数の恒等式を与える。ともに全パラメータで成立する。`matrix_recursion` は各点の穿孔近傍で `matrixStep` を固有基底での次数降下に代入する。最大付値の重複を許し、最終成分も含む。二次曲線の可解性を用いる定義から出発し、最終定理に補助二次指標の選択は現れない。
+
 ## 7. 文献との対応と残る範囲
 
-- [Gunji, On the functional equations of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2306.10696) で用いる変数では $X=p^{2s}$。全次数の行列の導出、次数 1 および次数 2 自明指標の解析的反射、一般次数の局所反射を区別する。
+- [Gunji, On the functional equations of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2306.10696) で用いる変数では $X=p^{2s}$。全次数の行列の導出、次数 1 および次数 2 の重さ 0 での両指標の解析的反射、一般次数の局所反射を区別する。
 - [Gunji, Recursion formulas for the Fourier coefficients of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2504.17245) では $X=p^{s_{\rm G}}$。二次指標の次数降下では Lemma 4.5 の係数と Theorem 4.6 の再帰を結び付けた。
 - [Gunji, On the Fourier coefficients of the Siegel Eisenstein series of odd level and the genus theta series](https://doi.org/10.1016/j.jnt.2022.01.004) の一般の奇レベルの種平均との等式は未証明である。
 
-次数 2 で消滅しない分岐二次指標の大域接続と第二の反射、次数 3 以上の大域解析接続と函数等式、一般の無限素点の重さ、一般の奇レベルの種平均、自明指標の再帰係数と Hasse 不変量による場合分けとの照合は残る。
+次数 3 以上の大域解析接続と函数等式、一般の無限素点の重さ、一般の奇レベルの種平均は残る。
