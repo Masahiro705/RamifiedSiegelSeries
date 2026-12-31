@@ -83,7 +83,7 @@ $$
 - 最大指数 $E$、最大深さ $E+1$ にある添字数 $p$ を固定する。補遺 (9.2) の `Insertion.Peak.merge_sum` は、その部分和を $q^{-E\binom p2}T^{p(E+1)}$、一次因子の積の $p$ 次係数、次元を $p$ だけ下げた深さ $\le E$ の打切り和の積に分解する。$p=0$ を含む。正の $p$ では `merge_coeff_zero_iff` が係数だけの判定、`merge_sum_zero_iff` が $T\ne0$ で打切り和の零も含めた判定を与える。
 - [Insertion.Peak.coeff_zero_iff](../RamifiedSiegelSeries/InsertionPeakCriterion.lean) は分割和の次数上界で同じ二条件を導く。局所積分と共有する代数部分は [Insertion.Cancellation.run_iff](../RamifiedSiegelSeries/InsertionCancellationProduct.lean) である。
 
-差分公式と相殺判定の二通りの導出は独立している。一般の佐藤–廣中型分割和全体が局所 Jacquet 積分に等しいという軌道積分公式そのものは、この形式化には含めていない。
+差分公式と相殺判定の二通りの導出は独立している。[全係数での比較](PartitionGunji-ja.md)では、非負部分の全質量、単数型初期値、同率最大の隣接交換を証明し、二つの差分公式から佐藤–廣中型分割和全体と局所 Jacquet 積分の一致を導いた。各軌道の体積を個別に計算する方法とは証明経路が異なる。
 
 ## 4. 終止和から局所函数等式へ
 

@@ -4,7 +4,7 @@
 
 A Lean 4 formalization of the local functional equation of ramified Siegel series in arbitrary positive degree and odd residue characteristic. Mathlib is the only direct dependency.
 
-[有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
+[分割和・局所密度・Gunji の $U(p)$](docs/PartitionGunji-ja.md) · [有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
 
 ## Local functional equation
 
@@ -80,9 +80,33 @@ For sorted exponents and $0\le t<n$, the same polynomial in $T$ representing $S_
 | [FiniteFourier.rankLift_iff](RamifiedSiegelSeries/RankOrbits.lean), [compression_spectrum](RamifiedSiegelSeries/FiniteFourierProjector.lean) | Invariant functions on the null cone, characteristic polynomial of the compressed transform and the attained counting norm |
 | [FiniteFourier.local_limit](RamifiedSiegelSeries/FourierLimit.lean) | Convergence of the transformed local intertwining integral to $CW$ for arbitrary Witt index $m$ and tuple length $n$ |
 
-The two proofs of the difference and cancellation formulas share the coefficient algebra. The equality of the full partition sum with the Jacquet integral is not assumed or established here.
+The independent one-step calculations now give equality of the **full Sato–Hironaka partition sum** and the local Jacquet integral, coefficient by coefficient. [Local.jacquetPolynomial_coeff](RamifiedSiegelSeries/PartitionCoefficients.lean) sums precisely the configurations of total depth $k$ for each $[T^k]$. [Local.jacquet_partition](RamifiedSiegelSeries/PartitionComparison.lean) covers the actual integral on the absolute half-plane. Simultaneous sorting preserves the pairing of valuations with units. The proof uses the [tail mass](RamifiedSiegelSeries/TailMass.lean), the [all-unit initial value](RamifiedSiegelSeries/PartitionUnit.lean) and an [adjacent exchange at a tied maximum](RamifiedSiegelSeries/PartitionSwap.lean).
 
 For an odd split orthogonal space of dimension $2m+1$, $C$ is the matrix of the normalized negative Fourier transform projected onto the zero Gram locus on both sides, acting on rank functions. The comparison $CW=WH$ holds for rectangular $W$ as well. Here $H$ is the diagonally rescaled transpose of the local limit. The eigenvalues with multiplicities are $(-1)^j q^{-n/2-j(n-j)}$ for $0\le j\le\min(m,n)$. The sharp norm in counting measure is $q^{-n/2}$.
+
+## Representation densities and Gunji's quadratic U(p) matrix
+
+[PadicModel.partition_density_equation](RamifiedSiegelSeries/PadicGunji.lean) fixes characters for an arbitrary odd prime before choosing the degree. It relates all coefficients of the Jacquet polynomial, the partial densities at integral exponents and the completed equation in the triangular eigenbasis. See the [Japanese guide](docs/PartitionGunji-ja.md) for normalization and proofs.
+
+Write $X=q^\sigma$, $Y=q^{n+1}/X$, $u=X^2/q^{n+1}$, $\chi=\omega(-1)$ and $\beta^2=\chi/q$. Let $U_X$ denote Gunji's quadratic cusp matrix with the common weight scalar removed, and let $\mathcal M(u)$ act on columns of section coefficients. The transpose is essential. We prove
+
+$$
+ U_Y^t\mathcal M(u)=\frac{q^{n(n+1)/2}}{X^n}\mathcal M(u)U_X^t,
+ \qquad \mathcal M(u)^t=\gamma_n(X)C_X R_{Y,X} B_Y.
+$$
+
+Here $B_X$ is the triangular eigenbasis with inverse $C_X$. The sole entry of $R_{Y,X}$ in row $i$ is $\gamma_{n-i}(Y)/\gamma_i(X)$ in column $n-i$. Conjugating the transpose of the second formula by the q-Krawtchouk matrix gives the shifted-factorial diagonal. The two triangular bases occur at different parameters.
+
+| Entry point | Statement |
+| --- | --- |
+| [Local.gunji_density_fourier](RamifiedSiegelSeries/GunjiCount.lean), [Local.gunjiPartial_siegel](RamifiedSiegelSeries/GunjiSpecialization.lean) | Normalized representation counts for $\langle1,\pi\rangle\perp\langle1,-1\rangle^a$ and their partial Fourier sums at $\sigma=a+1$ |
+| [Local.gunjiDensity_crt_partition](RamifiedSiegelSeries/GunjiCRT.lean) | A selected factor in a finite Chinese remainder product is the partition generating function |
+| [Gunji.diagonalize](RamifiedSiegelSeries/GunjiUpBasis.lean), [Gunji.b_product, Gunji.c_product](RamifiedSiegelSeries/GunjiUpProducts.lean) | Explicit triangular change of basis and inverse under simple auxiliary spectrum |
+| [Gunji.spectralD_tridiagonal](RamifiedSiegelSeries/GunjiTridiagonal.lean), [Gunji.raw_transfer](RamifiedSiegelSeries/GunjiReflection.lean) | The auxiliary operator commuting with $U_X$ becomes tridiagonal in the q-Krawtchouk basis, giving the first identity |
+| [Gunji.krawtchouk_reflection](RamifiedSiegelSeries/GunjiExplicit.lean), [Local.intertwiningMatrix_gunji_reflection](RamifiedSiegelSeries/GunjiIntegral.lean) | The second identity, including its scalar, for the terminating matrix at generic arguments and the actual integral on its sufficient half-plane |
+| [Local.siegel_gunji_equation](RamifiedSiegelSeries/GunjiEquation.lean), [Local.gunji_partition_equation](RamifiedSiegelSeries/GunjiPartition.lean) | Three simultaneous local equations as meromorphic germs and an equation in finite sums alone |
+
+These results concern the quadratic local factor, the explicit finite cusp matrix and finite products of congruence densities. The global Eisenstein series, the genus theta identity, and the derivation of the cusp matrix from a global Hecke double coset remain outside the formalization.
 
 ## Finite Stone–von Neumann theorem and Weil representation
 
