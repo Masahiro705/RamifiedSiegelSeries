@@ -265,6 +265,6 @@ $
 
 - [Gunji, On the Fourier coefficients of the Siegel Eisenstein series of odd level and the genus theta series](https://doi.org/10.1016/j.jnt.2022.01.004) の部分密度の問題に対し、第 2 節の格子と指標で有限 Fourier 変換から局所的に証明した。
 - [Gunji, On the functional equations of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2306.10696) の Theorems 1.2–1.3 で現れる二次指標の三角基底と反射を扱う。論文の変数を $s_{\rm G}$ とすれば $X=p^{2s_{\rm G}}$ に対応する。
-- [Gunji, Recursion formulas for the Fourier coefficients of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2504.17245) の §2 の行列と Propositions 2.5–2.6 に対応する積表示、さらに Theorem 4.6 に対応する二次指標の次数降下を扱う。再帰の係数は三層の有限和で表し、Lemma 4.5 の Hasse 不変量による表示との照合は含めていない。ここは $X=p^{s_{\rm G}}$ に対応する。
+- [Gunji, Recursion formulas for the Fourier coefficients of Siegel Eisenstein series of an odd prime level](https://arxiv.org/abs/2504.17245) の §2 の行列と Propositions 2.5–2.6 に対応する積表示、さらに Theorem 4.6 に対応する二次指標の次数降下を扱う。再帰の係数は三層の有限和で表す。[HasseGunji](../RamifiedSiegelSeries/HasseGunji.lean) ではさらに Lemma 4.5 の Hasse 不変量による表示と照合する。ここは $X=p^{s_{\rm G}}$ に対応する。
 
-この形式化では二次指標の明示行列を入力とし、それが実際の局所絡作用素と結び付くことを証明した。大域 Hecke 二重剰余類からの行列の導出、大域 Eisenstein 級数の構成・解析接続・函数等式、種平均テータ級数との等式、自明指標の場合は範囲に含めていない。第 2 節の積は有限合同条件に対するものである。
+本稿では二次指標の明示行列から局所絡作用素への関係を述べた。整数二重剰余類からの導出、自明指標、種平均、大域級数の収束と次数 1 での函数等式は[大域側の解説](GlobalGunji-ja.md)を参照。第 2 節の積は有限合同条件に対するものである。

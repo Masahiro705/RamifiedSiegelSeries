@@ -4,7 +4,22 @@
 
 A Lean 4 formalization of the local functional equation of ramified Siegel series in arbitrary positive degree and odd residue characteristic. Mathlib is the only direct dependency.
 
-[分割和・局所密度・Gunji の $U(p)$](docs/PartitionGunji-ja.md) · [有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
+[大域級数・Hecke 作用・種平均・Hasse 不変量](docs/GlobalGunji-ja.md) · [分割和・局所密度・Gunji の $U(p)$](docs/PartitionGunji-ja.md) · [有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
+
+## Global series and prime-level operators
+
+The [Japanese guide](docs/GlobalGunji-ja.md) specifies the orientations, spectral shifts, character parity and scope of these results.
+
+| Results | Scope |
+| --- | --- |
+| [Integral double coset](RamifiedSiegelSeries/GlobalHecke.lean), [Fourier coefficients](RamifiedSiegelSeries/GlobalHeckeFourier.lean), [induced action](RamifiedSiegelSeries/GlobalHeckeExpansion.lean) and [eigenbasis](RamifiedSiegelSeries/GlobalHeckePadic.lean) | All degrees. For both characters the local action indexed by the integral representatives is computed on every symplectic element. The eigenbasis uses generic parameters. |
+| [Real-group parabolic sum](RamifiedSiegelSeries/GlobalGroup.lean), [parity](RamifiedSiegelSeries/GlobalParity.lean) and [prime level](RamifiedSiegelSeries/GlobalPrimeLevel.lean) | Absolute convergence and holomorphy for $\Re s > (2n)^n/2$, automorphy and action at the distinguished finite place. |
+| [Analytic continuation and reflection](RamifiedSiegelSeries/GlobalPrimitiveFE.lean), [classical action](RamifiedSiegelSeries/GlobalEllipticGunji.lean) | Degree one. Untwisted and Legendre-twisted series, primitive rows, Gauss and Dirichlet factors, Fricke transform and Gunji's matrices. |
+| [Genus average](RamifiedSiegelSeries/GlobalGenus.lean) and [representation counts](RamifiedSiegelSeries/GlobalThetaCount.lean) | Elliptic theta series of doubly even self-dual Construction A lattices of ranks 8 and 16, within each genus represented in this family. |
+| [Hasse recursion](RamifiedSiegelSeries/HasseGunji.lean) | Both parity cases over every odd prime, using the Hilbert symbol from a p-adic conic. |
+| [Trivial-character local equation](RamifiedSiegelSeries/TrivialMeromorphic.lean) and [density](RamifiedSiegelSeries/TrivialDensity.lean) | Arbitrary positive degree, odd residue characteristic. |
+
+The global analytic continuation and functional equation in degree greater than one and the general prime-level genus formula remain open in this project. The higher-degree Hecke computation acts on the finite section in the global sum. A comparison to the real slash action on those same higher-degree series is still needed.
 
 ## Local functional equation
 
@@ -109,9 +124,9 @@ Here $B_X$ is the triangular eigenbasis with inverse $C_X$. The sole entry of $R
 | [Gunji.polynomial_transfer](RamifiedSiegelSeries/GunjiCollision.lean), [Gunji.raw_transfer_of_domain](RamifiedSiegelSeries/GunjiDenominators.lean) | The transfer holds through eigenvalue collisions, as a polynomial matrix identity after removing the common scalar, and for the terminating matrix wherever its defining denominators are nonzero |
 | [Local.characteristic_recursion](RamifiedSiegelSeries/GunjiRecursion.lean), [PadicModel.siegel_by_descent](RamifiedSiegelSeries/GunjiTable.lean) | Quadratic degree descent and recovery of every standard component starting at degree zero |
 
-The proof of degree descent uses the [three levels](RamifiedSiegelSeries/GunjiThreeLevels.lean) $e,e+2,e+4$ of the largest valuation. At the two reflected arguments the zeroth components have constant product and their increments have reciprocal geometric ratios. This determines the scaling under $e\mapsto e+2$. [Reflecting the difference](RamifiedSiegelSeries/GunjiDescent.lean) produces the lower-degree term at $\sigma-1$. The coefficient is the local three-layer sum, with no separate Hasse-invariant evaluation.
+The proof of degree descent uses the [three levels](RamifiedSiegelSeries/GunjiThreeLevels.lean) $e,e+2,e+4$ of the largest valuation. At the two reflected arguments the zeroth components have constant product and their increments have reciprocal geometric ratios. This determines the scaling under $e\mapsto e+2$. [Reflecting the difference](RamifiedSiegelSeries/GunjiDescent.lean) produces the lower-degree term at $\sigma-1$. The local three-layer sum equals the [Hasse-invariant formula](RamifiedSiegelSeries/HasseRecursion.lean) with the indicated normalization of the Gauss sum.
 
-These results concern the quadratic local factor, the explicit finite cusp matrix and finite products of congruence densities. The global Eisenstein series, the genus theta identity, and the derivation of the cusp matrix from a global Hecke double coset remain outside the formalization.
+The [global calculations](#global-series-and-prime-level-operators) build on these local statements. Finite Chinese remainder products and analytic global series have separate definitions.
 
 ## Finite Stone–von Neumann theorem and Weil representation
 

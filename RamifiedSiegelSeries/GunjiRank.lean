@@ -57,7 +57,7 @@ variable (hp : Irreducible π) (ht : IsUnit (2:O)) (hχ : TameQuadratic π χ)
 
 include hp hχ
 
-private theorem generator_congr (Y : ℂ) (S : Sym n (Level π r))
+theorem generator_congr (Y : ℂ) (S : Sym n (Level π r))
     (g : Matrix (Fin n) (Fin n) (Level π r)) (hg : IsUnit g) :
     sectionWeight π (generator π χ Y n) r (congruence g S) =
       sectionWeight π (generator π χ Y n) r S := by

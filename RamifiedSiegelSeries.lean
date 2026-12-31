@@ -7,6 +7,14 @@ public import RamifiedSiegelSeries.Diagonalization
 public import RamifiedSiegelSeries.ExactDegree
 public import RamifiedSiegelSeries.FiniteCoefficient
 public import RamifiedSiegelSeries.FourierLimit
+public import RamifiedSiegelSeries.GlobalEllipticGunji
+public import RamifiedSiegelSeries.GlobalGenus
+public import RamifiedSiegelSeries.GlobalHeckeFourier
+public import RamifiedSiegelSeries.GlobalPrimeLevel
+public import RamifiedSiegelSeries.GlobalPrimitiveFE
+public import RamifiedSiegelSeries.GlobalThetaCount
+public import RamifiedSiegelSeries.GlobalThetaProduct
+public import RamifiedSiegelSeries.GlobalThetaUp
 public import RamifiedSiegelSeries.GunjiCRT
 public import RamifiedSiegelSeries.GunjiDenominators
 public import RamifiedSiegelSeries.GunjiInteger
@@ -14,6 +22,7 @@ public import RamifiedSiegelSeries.GunjiIntegral
 public import RamifiedSiegelSeries.GunjiPartition
 public import RamifiedSiegelSeries.GunjiSpecialization
 public import RamifiedSiegelSeries.GunjiTable
+public import RamifiedSiegelSeries.HasseGunji
 public import RamifiedSiegelSeries.MergeSum
 public import RamifiedSiegelSeries.PadicGunji
 public import RamifiedSiegelSeries.PadicScalar
@@ -21,6 +30,8 @@ public import RamifiedSiegelSeries.PfaffQuotient
 public import RamifiedSiegelSeries.Regularity
 public import RamifiedSiegelSeries.ScalarRatio
 public import RamifiedSiegelSeries.StableDensity
+public import RamifiedSiegelSeries.TrivialDensity
+public import RamifiedSiegelSeries.TrivialReflection
 public import RamifiedSiegelSeries.Uncentered
 public import RamifiedSiegelSeries.ValencyFormula
 public import RamifiedSiegelSeries.WeilFormulas
@@ -28,4 +39,4 @@ public import RamifiedSiegelSeries.WeilModel
 public import RamifiedSiegelSeries.WeylUnitCoefficient
 public import RamifiedSiegelSeries.WittOrbit
 
-/-! # Ramified Siegel series, finite densities and the local functional equation -/
+/-! # Ramified Siegel series, densities, Hecke operators and functional equations -/
