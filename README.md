@@ -4,7 +4,7 @@
 
 A Lean 4 formalization of the local functional equation of ramified Siegel series in arbitrary positive degree and odd residue characteristic. Mathlib is the only direct dependency.
 
-[局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
+[差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
 
 ## Local functional equation
 
@@ -62,6 +62,27 @@ $$
 $$
 
 The individual coefficient $\gamma$ is given by the determinant integral and a rational expression from the last column. A separate factorization of this individual coefficient into standard local constants and Euler factors is outside these results. The level-one equation assumes that two is a unit. The finite stabilization results also allow dyadic input.
+
+## Differences, degree and finite Fourier compression
+
+For $B=\operatorname{diag}(\pi^{a_i}\alpha_i)$ with unit parts $\alpha_i$, write $T=q^{-\sigma}$. The one-step recursion lowers a largest exponent or deletes its coordinate. The initial polynomial is an explicit product for unit input. The exponent of a separate variable $Y$ selects the rank component $S_{n,t}$ via $[Y^{n-t}]$.
+
+For sorted exponents and $0\le t<n$, the same polynomial in $T$ representing $S_{n,t}$ is divisible by $T^{n-t}$ and has degree at most $D=\sum_{i=t}^{n-1}(a_i+1)$. The exact test for vanishing of its coefficient at $D$ depends on the run of exponents equal to $a_t$, a parity count before it, and a product of unit signs. The [Japanese guide](docs/DifferenceFourier-ja.md) gives both cases and explains the indexing.
+
+| Theorem | Result |
+| --- | --- |
+| [Local.siegel_one_step, Local.siegel_two_step](RamifiedSiegelSeries/ExplicitDifference.lean) | Explicit differences of the continued local integral at fixed full exponent, allowing tied maxima |
+| [Local.siegel_unit_product](RamifiedSiegelSeries/UnitProduct.lean), [Local.siegel_recursive](RamifiedSiegelSeries/RankPolynomial.lean) | Initial data and coefficient extraction for arbitrary input order |
+| [Local.siegel_degree_classification](RamifiedSiegelSeries/DegreeClassification.lean) | Divisibility, the sharp upper bound and the exact cancellation criterion for the integral |
+| [Insertion.two_step](RamifiedSiegelSeries/InsertionDifference.lean), [Insertion.Peak.merge_sum](RamifiedSiegelSeries/MergeSum.lean), [Insertion.Peak.coeff_zero_iff](RamifiedSiegelSeries/InsertionPeakCriterion.lean) | Independent finite partition argument, including merged blocks of any size |
+| [ChuVandermonde.chu_vandermonde](RamifiedSiegelSeries/ChuVandermonde.lean), [Pfaff.q_Pfaff_Saalschutz](RamifiedSiegelSeries/PfaffQuotient.lean) | Terminating sums with explicit denominator hypotheses |
+| [FiniteFourier.pair_orbit_iff](RamifiedSiegelSeries/WittOrbit.lean), [refined_product](RamifiedSiegelSeries/Valency.lean), [multiplicity_phi32, multiplicity_phi31](RamifiedSiegelSeries/ValencyFormula.lean) | Pair orbits of isotropic subspaces, refined valencies and terminating series for their sums |
+| [FiniteFourier.rankLift_iff](RamifiedSiegelSeries/RankOrbits.lean), [compression_spectrum](RamifiedSiegelSeries/FiniteFourierProjector.lean) | Invariant functions on the null cone, characteristic polynomial of the compressed transform and the attained counting norm |
+| [FiniteFourier.local_limit](RamifiedSiegelSeries/FourierLimit.lean) | Convergence of the transformed local intertwining integral to $CW$ for arbitrary Witt index $m$ and tuple length $n$ |
+
+The two proofs of the difference and cancellation formulas share the coefficient algebra. The equality of the full partition sum with the Jacquet integral is not assumed or established here.
+
+For an odd split orthogonal space of dimension $2m+1$, $C$ is the matrix of the normalized negative Fourier transform projected onto the zero Gram locus on both sides, acting on rank functions. The comparison $CW=WH$ holds for rectangular $W$ as well. Here $H$ is the diagonally rescaled transpose of the local limit. The eigenvalues with multiplicities are $(-1)^j q^{-n/2-j(n-j)}$ for $0\le j\le\min(m,n)$. The sharp norm in counting measure is $q^{-n/2}$.
 
 ## The finite formulas
 
@@ -187,6 +208,15 @@ The verification command runs `lake build`, checks revision pins and module cove
 import RamifiedSiegelSeries
 open RamifiedSiegelSeries
 
+#check Local.siegel_two_step
+#check Local.siegel_recursive
+#check Local.siegel_degree_classification
+#check Insertion.Peak.merge_sum
+#check FiniteFourier.pair_orbit_iff
+#check FiniteFourier.local_limit
+#check FiniteFourier.compression_spectrum
+#print axioms Local.siegel_degree_classification
+#print axioms FiniteFourier.local_limit
 #check Local.PadicModel.siegel_equation
 #check Local.siegel_germ_equation
 #check Local.siegel_functional_equation

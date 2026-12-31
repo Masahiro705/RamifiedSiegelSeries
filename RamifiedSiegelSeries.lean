@@ -1,13 +1,22 @@
 module
 
+public import RamifiedSiegelSeries.ChuVandermonde
 public import RamifiedSiegelSeries.ContinuedReflection
+public import RamifiedSiegelSeries.DegreeClassification
 public import RamifiedSiegelSeries.Diagonalization
+public import RamifiedSiegelSeries.ExactDegree
 public import RamifiedSiegelSeries.FiniteCoefficient
+public import RamifiedSiegelSeries.FourierLimit
+public import RamifiedSiegelSeries.MergeSum
 public import RamifiedSiegelSeries.PadicScalar
+public import RamifiedSiegelSeries.PfaffQuotient
 public import RamifiedSiegelSeries.Regularity
 public import RamifiedSiegelSeries.ScalarRatio
 public import RamifiedSiegelSeries.StableDensity
 public import RamifiedSiegelSeries.Uncentered
+public import RamifiedSiegelSeries.ValencyFormula
+public import RamifiedSiegelSeries.WeilPhase
 public import RamifiedSiegelSeries.WeylUnitCoefficient
+public import RamifiedSiegelSeries.WittOrbit
 
 /-! # Ramified Siegel series, finite densities and the local functional equation -/
