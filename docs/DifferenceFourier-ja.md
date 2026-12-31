@@ -118,7 +118,7 @@ $$
 
 ## 6. 圧縮 Fourier 変換と絡積分の極限
 
-[Heisenberg](../RamifiedSiegelSeries/Heisenberg.lean) は群演算、Schrödinger 作用の合成、変調による一点の抽出と既約性を扱う。[FourierInversion](../RamifiedSiegelSeries/FourierInversion.lean) は両向きの Fourier 反転と $(F_+D)^3=\gamma^n$ を証明する。[FourierCovariance](../RamifiedSiegelSeries/FourierCovariance.lean) にはユニポテント、Levi、Fourier の各作用の共変性、[WeilPhase](../RamifiedSiegelSeries/WeilPhase.lean) には標準空間での $\gamma^2=\eta(-1)$ がある。固定した中心指標を持つ既約表現の一般的な一意性や、シンプレクティック群全体の表現の構成は含めていない。
+[Heisenberg](../RamifiedSiegelSeries/Heisenberg.lean) は群演算、Schrödinger 作用の合成、変調による一点の抽出と既約性を扱う。[FourierInversion](../RamifiedSiegelSeries/FourierInversion.lean) は両向きの Fourier 反転と $(F_+D)^3=\gamma^n$ を証明する。[FourierCovariance](../RamifiedSiegelSeries/FourierCovariance.lean) にはユニポテント、Levi、Fourier の各作用の共変性、[WeilPhase](../RamifiedSiegelSeries/WeilPhase.lean) には標準空間での $\gamma^2=\eta(-1)$ がある。任意の既約模型の一意性、シンプレクティック群全体での線形化、三公式の導出、および圧縮時に残る位相は [有限 Stone–von Neumann 定理から Weil 表現へ](Weil-ja.md) にまとめた。
 
 $P_N$ は対称行列上の平均、$F_-$ は負符号で $q^{-(2m+1)n/2}$ を掛けた Fourier 変換とする。[projector_apply](../RamifiedSiegelSeries/FiniteFourierProjector.lean) は $P_N$ が零 Gram 集合への切出しであることを示す。[rankLift_iff](../RamifiedSiegelSeries/RankOrbits.lean) はこの集合に台を持つ直交群・右変数変換不変な関数を、階数 $0,\ldots,\min(m,n)$ ごとの値で一意に表す。右作用は通常の変数変換であり、Levi 作用の指標はここに含めない。
 

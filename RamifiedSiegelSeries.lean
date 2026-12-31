@@ -15,7 +15,8 @@ public import RamifiedSiegelSeries.ScalarRatio
 public import RamifiedSiegelSeries.StableDensity
 public import RamifiedSiegelSeries.Uncentered
 public import RamifiedSiegelSeries.ValencyFormula
-public import RamifiedSiegelSeries.WeilPhase
+public import RamifiedSiegelSeries.WeilFormulas
+public import RamifiedSiegelSeries.WeilModel
 public import RamifiedSiegelSeries.WeylUnitCoefficient
 public import RamifiedSiegelSeries.WittOrbit
 

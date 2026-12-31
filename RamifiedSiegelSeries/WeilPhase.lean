@@ -23,7 +23,7 @@ private theorem primitive_field (hψ : ψ ≠ 0) : Primitive ψ := by
   intro t
   simpa [div_mul_cancel₀ _ hx] using ha (t/x)
 
-private theorem square_sum (h2 : (2:K) ≠ 0) (hψ : ψ ≠ 0) :
+theorem square_sum (h2 : (2:K) ≠ 0) (hψ : ψ ≠ 0) :
     (∑ x : K, ψ (x^2)) = ∑ y : K, (quadraticChar K y : ℂ) * ψ y := by
   have hF : ringChar K ≠ 2 := by
     intro he

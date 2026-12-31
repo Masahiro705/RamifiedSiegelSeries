@@ -4,7 +4,7 @@
 
 A Lean 4 formalization of the local functional equation of ramified Siegel series in arbitrary positive degree and odd residue characteristic. Mathlib is the only direct dependency.
 
-[差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
+[有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
 
 ## Local functional equation
 
@@ -83,6 +83,14 @@ For sorted exponents and $0\le t<n$, the same polynomial in $T$ representing $S_
 The two proofs of the difference and cancellation formulas share the coefficient algebra. The equality of the full partition sum with the Jacquet integral is not assumed or established here.
 
 For an odd split orthogonal space of dimension $2m+1$, $C$ is the matrix of the normalized negative Fourier transform projected onto the zero Gram locus on both sides, acting on rank functions. The comparison $CW=WH$ holds for rectangular $W$ as well. Here $H$ is the diagonally rescaled transpose of the local limit. The eigenvalues with multiplicities are $(-1)^j q^{-n/2-j(n-j)}$ for $0\le j\le\min(m,n)$. The sharp norm in counting measure is $q^{-n/2}$.
+
+## Finite Stone–von Neumann theorem and Weil representation
+
+For any finite vector space $V$ over a finite field $K$ of odd characteristic with perfect symmetric pairing, put $W=V^n$. Fix a nontrivial additive character. All names below are in `RamifiedSiegelSeries.FiniteFourier`. The [Japanese proof guide](docs/Weil-ja.md) gives the formulas and conventions.
+
+* [stone_von_neumann_unique](RamifiedSiegelSeries/StoneVonNeumann.lean) identifies any two nonzero irreducible complex representations with this central character. [stone_von_neumann_dimension and stone_von_neumann_weil](RamifiedSiegelSeries/WeilModel.lean) deduce dimension $|W|$ and show that transport of the Weil action to such a model is independent of the chosen isomorphism.
+* [fullWeil](RamifiedSiegelSeries/FullSymplectic.lean) acts on functions on $W$ for every symplectic automorphism of $W\oplus W$. Dividing an intertwiner by its [ratio of even to odd determinants](RamifiedSiegelSeries/ParityDet.lean) gives a [multiplicative normalization](RamifiedSiegelSeries/WeilLift.lean). Restricting along the action of $\mathrm{Sp}_{2n}(K)$ on the tuple coordinates gives [weilRepresentation](RamifiedSiegelSeries/WeilRepresentation.lean).
+* [weil_existsUnique](RamifiedSiegelSeries/WeilFormulas.lean) proves that the three generator formulas extend to a unique homomorphism on $\mathrm{Sp}_{2n}(K)$. Covariance and the upper unipotent formula already suffice. The action is [unitary](RamifiedSiegelSeries/WeilUnitary.lean). On the split odd rank space, compression of the Weyl action gives $\gamma^{-n}C$.
 
 ## The finite formulas
 
