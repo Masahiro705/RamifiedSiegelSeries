@@ -1,0 +1,38 @@
+name: Lean
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+            sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the required Mathlib modules
+        run: |
+          lean --version
+          mapfile -t imports < <(awk '/^public import Mathlib\./ {print $3}' RamifiedSiegelSeries/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          git diff --exit-code HEAD -- lake-manifest.json
+      - name: Build, audit every declaration, and replay with con-leche
+        run: python3 scripts/verify.py
+      - name: Store the axiom report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiom-audit
+          path: .lake/axioms.log
+          include-hidden-files: true
+          if-no-files-found: ignore

@@ -1,0 +1,4 @@
+/.lake/
+/.codex/
+__pycache__/
+.DS_Store

@@ -1,0 +1,109 @@
+"""Audit every local declaration and replay its transitive dependencies."""
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import re
+import subprocess as sp
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+PACKAGE = "RamifiedSiegelSeries"
+ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
+
+
+def require(condition, msg):
+    if not condition:
+        raise RuntimeError(msg)
+
+
+def check_sources():
+    manifest = json.loads(Path("lake-manifest.json").read_text())
+    require([p["name"] for p in manifest["packages"] if not p["inherited"]] == ["mathlib"],
+            "unexpected direct dependency")
+    for pkg in manifest["packages"]:
+        folder = Path(manifest["packagesDir"]) / pkg["name"]
+        actual = sp.check_output(["git", "-C", folder, "rev-parse", "HEAD"], text=True).strip()
+        require(actual == pkg["rev"], f"incorrect revision for {folder}")
+        sp.run(["git", "-C", folder, "diff", "--quiet", "HEAD", "--"], check=True)
+    modules = set()
+    forbidden = re.compile(r"\b(sorry|admit|axiom|unsafe|native_decide|sorryAx|implemented_by|extern)\b")
+    for f in [Path(PACKAGE + ".lean"), *Path(PACKAGE).rglob("*.lean")]:
+        modules.add(".".join(f.with_suffix("").parts))
+        source = f.read_text()
+        require(not forbidden.search(source), f"forbidden token in {f}")
+        for name in re.findall(r"^(?:public )?import (\S+)", source, re.M):
+            require(name.split(".")[0] in {PACKAGE, "Mathlib"}, f"unexpected import {name}")
+    return modules
+
+
+def audit(modules):
+    path = Path(".lake/axioms.log")
+    with path.open("w") as out:
+        proc = sp.run(["lake", "env", "lean", "scripts/Audit.lean"], stdout=out, stderr=sp.STDOUT)
+    report = path.read_text()
+    if proc.returncode:
+        print(report[-3000:])
+        proc.check_returncode()
+    loaded = set(re.findall(r"^MODULE (\S+)$", report, re.M))
+    require(modules == loaded, f"module coverage mismatch: {modules ^ loaded}")
+    roots = {}
+    for kind, name in re.findall(r"^ROOT (def|thm) (\S+) ", report, re.M):
+        require(name not in roots, f"duplicate root {name}")
+        roots[name] = kind
+    require(roots and f"Checked {len(roots)} local declarations" in report, "incomplete audit")
+    for theorem in ("P_diff", "G_comm", "L_commute_A", "last_row", "diagonal_polynomial",
+                    "M_mul_K", "fourPhiThree_eigen", "M_inversion", "oldG_eq_G", "original_eigen",
+                    "diagonalization", "diagonalization_poch"):
+        require(roots.get(f"{PACKAGE}.{theorem}") == "thm", f"missing theorem {theorem}")
+    public = Counter(k for n, k in roots.items() if n.startswith(PACKAGE + "."))
+    print(f"Audited {len(roots)} declarations in {len(loaded)} modules. Public: {dict(public)}",
+          flush=True)
+    return roots
+
+
+def inspect_export(filename, roots):
+    names = {0: ()}
+    missing = roots.copy()
+    axioms = set()
+    with open(filename, "rb") as stream:
+        for raw in stream:
+            if not any(key in raw for key in (b'"in":', b'"def":', b'"thm":', b'"axiom":')):
+                continue
+            record = json.loads(raw)
+            if "in" in record:
+                part = record.get("str") or record["num"]
+                names[record["in"]] = names[part["pre"]] + (str(part.get("str", part.get("i"))),)
+            for kind in ("def", "thm", "axiom"):
+                if kind not in record:
+                    continue
+                data = record[kind]
+                name = ".".join(names[data["name"]])
+                if kind == "axiom":
+                    axioms.add(name)
+                if name in missing:
+                    require(kind == missing.pop(name) and "value" in data, f"missing body of {name}")
+    require(not missing, f"missing export roots: {list(missing)[:10]}")
+    require(axioms <= ALLOWED, f"unexpected axioms: {axioms - ALLOWED}")
+    print(f"Export contains every root. Axioms: {sorted(axioms)}", flush=True)
+
+
+def main():
+    os.chdir(ROOT)
+    modules = check_sources()
+    sp.run(["lake", "build"], check=True)
+    roots = audit(modules)
+    # The Lean 4.37.1 checker reads a different binary olean format. Use the
+    # bundled named-root exporter and send the full proof closure to con-leche.
+    with tempfile.TemporaryDirectory() as tmp:
+        filename = Path(tmp) / "all.ndjson"
+        with filename.open("wb") as out:
+            sp.run(["lake", "env", "leanexport", PACKAGE, "--", *sorted(roots)],
+                   stdout=out, check=True)
+        inspect_export(filename, roots)
+        sp.run(["lake", "env", "con-leche", "--verified", "--progress=20%",
+                "--jobs=" + os.environ.get("LEAN_NUM_THREADS", "2"), filename], check=True)
+
+
+if __name__ == "__main__":
+    main()
