@@ -2,18 +2,59 @@
 
 [![Lean](https://github.com/Masahiro705/RamifiedSiegelSeries/actions/workflows/lean.yml/badge.svg)](https://github.com/Masahiro705/RamifiedSiegelSeries/actions/workflows/lean.yml)
 
-A Lean 4 formalization of the finite intertwining matrix in every degree, the stabilization of weighted Siegel sums, and the relation between ordinary Siegel polynomials and hyperbolic representation numbers. Mathlib is the only direct dependency.
+A Lean 4 formalization of the local functional equation of ramified Siegel series in arbitrary positive degree and odd residue characteristic. Mathlib is the only direct dependency.
 
-[全次数の証明と有限和への応用](docs/AllDegrees-ja.md) · [偶数ブロックの独立な証明](docs/Proof-ja.md)
+[局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
 
-## Results and scope
+## Local functional equation
+
+Fix a DVR $O$ with finite residue field of odd order $q$, uniformizer $\pi$, fraction field $F$, an additive character $\psi$ of conductor zero, and a quadratic character $\omega$ nontrivial on $O^\times$ and trivial on $1+\pi O$. Normalize additive Haar measure by $\operatorname{vol}(\operatorname{Sym}_n(O))=1$. For the labelling of the sections use $f_{j,s}(w_i)=\delta_{ij}$. The lower-right parabolic block carries $\chi_s(x)=\omega(x)|x|^{-s-(n+1)/2}$ on its determinant. For integral $T$ with $\det(T+T^t)\ne0$ let
+
+$$
+S_j(T,s)=\int_{\operatorname{Sym}_n(F)} f_{j,s}(w_n n(X))\,\psi(-\operatorname{tr}(TX))\,dX,
+\qquad M_{ij}(s)=\int_{\operatorname{Sym}_n(F)} f_{j,s}(w_n n(Y)w_i)\,dY .
+$$
+
+The first integral has a unique entire continuation. Each entry of the second has a meromorphic continuation. The main identity is
+
+$$
+S(T,-s)M(s)=\gamma(T,s)\,S(T,s).
+$$
+
+One matrix works for every $T$ and $\psi$. Both $S_n(T,s)$ and $M_{0n}(s)$ are normalized to one. For $h$ with $(T+T^t)^{-1}\pi^h$ integral the coefficient is given in the absolute half-plane by
+
+$$
+\gamma(T,s)=\int_{\det Y\ne0,\;\pi^{h+1}Y^{-1}\text{ integral}}
+  \chi_s(\det Y)\,\psi(-\operatorname{tr}(TY^{-1}))\,dY .
+$$
+
+The sufficient half-plane proved here is $\Re(s)>(n^2-1)/2$. The full exponent $\sigma=s+(n+1)/2$ reflects as $\sigma\mapsto n+1-\sigma$. The polynomial identity after clearing denominators holds at every complex parameter. The meromorphic statement uses punctured neighborhoods, including at poles.
+
+The following are entry points in `RamifiedSiegelSeries.Local`.
+
+| Theorem | What it proves |
+| --- | --- |
+| [PadicModel.siegel_equation](RamifiedSiegelSeries/PadicEquation.lean) | Every odd prime and positive degree, with actual p-adic norm, characters and normalized Borel Haar measure |
+| [siegel_germ_equation](RamifiedSiegelSeries/SiegelMeromorphic.lean) | A common meromorphic matrix and the scalar equation on arbitrary columns, at every point as germs |
+| [siegel_functional_equation, siegel_equation_integral](RamifiedSiegelSeries/SiegelEquation.lean) | Polynomial and integral versions, including absolute integrability |
+| [uncentered_functional_equation](RamifiedSiegelSeries/Uncentered.lean) | The full determinant exponent |
+| [RamifiedSection.functional_equation](RamifiedSiegelSeries/SectionEquation.lean) | The operator identity for every section satisfying the transformation laws |
+| [weylBasis_repr, sectionSpace_finrank](RamifiedSiegelSeries/WeylBasis.lean) | The standard basis of the full level space on the symplectic group |
+| [siegelSeries_polynomial](RamifiedSiegelSeries/CenteredEquation.lean), [siegelSeries_continuation_unique](RamifiedSiegelSeries/MatrixLimitUnique.lean) | Degree at most $(h+1)(n-j)$ in $X=q^{-s}$, divisible by $X^{n-j}$, and unique analytic continuation |
+| [intertwiningMatrix_formula](RamifiedSiegelSeries/HeckeRational.lean) | A finite formula for every entry from the characteristic polynomial of a Hecke operator |
+| [intertwiningMatrix_support](RamifiedSiegelSeries/WeylParity.lean), [intertwiningMatrix_edge](RamifiedSiegelSeries/MatrixLimitEdge.lean) | Parity and corner normalization of the actual integral matrix |
+| [intertwiningMatrix_one, functional_equation_one](RamifiedSiegelSeries/WeylRankOne.lean) | Identification with the terminating formula in degree one, and a Gauss-sum equation for all parameters |
+
+The proof of the functional equation uses translated ball cancellation and a finite Hecke recurrence. A separate question is whether the integral matrix equals the specific terminating ${}_4\phi_3$ matrix below in every degree. The comparison is proved in degree one. For $n\ge2$, [entryTest_iff](RamifiedSiegelSeries/IntegralComparison.lean) reduces it to polynomial identities. The general comparison and an explicit product evaluation of the determinant integral remain open here. The general level-one theorem assumes that two is a unit. The separate stabilization results allow dyadic input.
+
+## The finite formulas
 
 * The original four terminating series form a single matrix. After removing the row factors and the overall power of $\beta$, it commutes with the tridiagonal q-Krawtchouk operator. The proof starts from the entries and proves the recurrence by telescoping.
 * The full change of basis is invertible for $\beta\ne0$. The matrix admits a polynomial continuation after removal of a common scalar. Point reflection, the last row and the scalar composition formula are proved in all degrees.
 * The finite weighted sum stabilizes under explicit conditions on the weights. For the ordinary sum the image-size weight satisfies these conditions. A unique polynomial interpolates all the stabilized hyperbolic representation densities.
-* The vector functional equation for compatible weight families is equivalent to finitely many scalar identities at an explicit cutoff. Establishing those identities for the actual ramified sections and identifying the finite sums and the matrix with their local integrals remain open in this project.
+* The vector functional equation for compatible weight families is equivalent to finitely many scalar identities at an explicit cutoff.
 
-## Full matrix
+## Full hypergeometric matrix
 
 Let $q>1$ be real and $u,\beta$ complex. Use the centered variable $u=q^{2s}$ if working with a spectral parameter. For $0\le i,j\le n$ put
 
@@ -130,6 +171,12 @@ The verification command runs `lake build`, checks revision pins and module cove
 import RamifiedSiegelSeries
 open RamifiedSiegelSeries
 
+#check Local.PadicModel.siegel_equation
+#check Local.siegel_germ_equation
+#check Local.siegel_functional_equation
+#check Local.uncentered_functional_equation
+#check Local.RamifiedSection.functional_equation
+#print axioms Local.siegel_germ_equation
 #check P_diff
 #check L_commute_A
 #check last_row
