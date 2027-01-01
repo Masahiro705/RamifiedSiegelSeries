@@ -29,15 +29,15 @@ variable {O F : Type*} [CommRing O] [Field F] [Algebra O F]
 
 namespace GunjiPivot
 
-private def meanAt (hψ : ConductorZero π ψ) (u : O) (k : ℕ) : ℂ :=
+def meanAt (hψ : ConductorZero π ψ) (u : O) (k : ℕ) : ℂ :=
   scalarMean (hψ.level k) (residue π k u)
 
-private theorem mean_zero (hψ : ConductorZero π ψ) (u : O) :
+theorem mean_zero (hψ : ConductorZero π ψ) (u : O) :
     meanAt hψ u 0 = 1 := by
   have := levelZero_subsingleton π
   rw [meanAt,Subsingleton.elim (residue π 0 u) 0,scalarMean_zero]
 
-private theorem lower (hψ : ConductorZero π ψ) (u : O) {r k : ℕ} (hk : k ≤ r) :
+theorem lower (hψ : ConductorZero π ψ) (u : O) {r k : ℕ} (hk : k ≤ r) :
     scalarMean (hψ.level r) (residue π r (π^(r-k) * u)) = meanAt hψ u k := by
   induction hk with
   | refl => simp [meanAt]
@@ -52,20 +52,20 @@ variable [IsDomain O] [IsDiscreteValuationRing O]
 
 include hp ht hu
 
-private theorem mean_step (k : ℕ) :
+theorem mean_step (k : ℕ) :
     meanAt hψ u (k+2) = meanAt hψ u k * (Nat.card (Level π 1) : ℂ)⁻¹ := by
   rw [← div_eq_mul_inv]
   exact quadratic_average_step hp ht hψ hu k
 
 include hχ
 
-private theorem mean_one :
+theorem mean_one :
     meanAt hψ u 1 =
       rankOneGauss hψ χ (-1) * χ (algebraMap O F u) * (Nat.card (Level π 1) : ℂ)⁻¹ := by
   rw [meanAt,scalarMean,quadratic_average_one hp ht hχ hψ hu,
     ← Nat.card_eq_fintype_card,div_eq_mul_inv]
 
-private theorem consecutive (k : ℕ) :
+theorem consecutive (k : ℕ) :
     meanAt hψ u (k+1) * meanAt hψ u k =
     (Nat.card (Level π 1) : ℂ)⁻¹ ^ (k+1) * χ (algebraMap O F u) * rankOneGauss hψ χ (-1) := by
   induction k with
@@ -75,7 +75,7 @@ private theorem consecutive (k : ℕ) :
       ih,pow_succ _ (k+1)]
     ring
 
-private theorem hyperbolic (k : ℕ) :
+theorem hyperbolic (k : ℕ) :
     meanAt hψ u k * meanAt hψ (-u) k = (Nat.card (Level π 1) : ℂ)⁻¹ ^ k := by
   induction k using Nat.twoStepInduction with
   | zero => rw [mean_zero,mean_zero,pow_zero,mul_one]

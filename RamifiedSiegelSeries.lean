@@ -33,6 +33,7 @@ public import RamifiedSiegelSeries.GunjiSpecialization
 public import RamifiedSiegelSeries.GunjiTable
 public import RamifiedSiegelSeries.HasseGunji
 public import RamifiedSiegelSeries.MergeSum
+public import RamifiedSiegelSeries.ModuleIntegral
 public import RamifiedSiegelSeries.PadicGunji
 public import RamifiedSiegelSeries.PadicScalar
 public import RamifiedSiegelSeries.PfaffQuotient

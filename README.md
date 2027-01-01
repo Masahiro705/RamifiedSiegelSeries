@@ -6,6 +6,15 @@ A Lean 4 formalization of the local functional equation of ramified Siegel serie
 
 [次数 2 の大域解析接続と函数等式](docs/GlobalDegreeTwo-ja.md) · [大域級数・Hecke 作用・種平均・Hasse 不変量](docs/GlobalGunji-ja.md) · [分割和・局所密度・Gunji の $U(p)$](docs/PartitionGunji-ja.md) · [有限 Stone–von Neumann 定理と Weil 表現](docs/Weil-ja.md) · [差分公式・次数・圧縮 Fourier 変換](docs/DifferenceFourier-ja.md) · [局所函数等式の証明と規格化](docs/FunctionalEquation-ja.md) · [全次数の行列と有限和](docs/AllDegrees-ja.md) · [偶数ブロック](docs/Proof-ja.md)
 
+## The module of ramified Siegel series
+
+The [module theorem](RamifiedSiegelSeries/ModuleGeneration.lean) characterizes all finite $\mathbb C[T]$-linear combinations of the standard-section tuples indexed by nonsingular integral symmetric matrices. Write $T=q^{-s}$ and $P(T,Y)=\sum_{t=0}^{n}P_t(T)Y^{n-t}$. For a ramified quadratic character in odd residue characteristic, membership is equivalent to
+
+- $T^{n-t}\mid P_t(T)$ for every $t$,
+- $\prod_{a=0}^{r-1}(Y^2-\chi(-1)q^{2a+1})\mid P(\pm q^{-r},Y)$ for every positive $r$ with $2r<n$, at both signs.
+
+Over $\mathbb C[T,T^{-1}]$ the second condition suffices. The [integral formulation](RamifiedSiegelSeries/ModuleIntegral.lean) includes every odd prime with character $(p,x)_p$. The [Japanese proof guide](docs/Module-ja.md) describes the normalization, the finite Fourier obstruction, the two difference formulas and generation at the origin.
+
 ## Global series and prime-level operators
 
 The [Japanese guide](docs/GlobalGunji-ja.md) specifies the orientations, spectral shifts, character parity and scope of these results.
