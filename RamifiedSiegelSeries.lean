@@ -19,6 +19,8 @@ public import RamifiedSiegelSeries.GlobalPrimeEntire
 public import RamifiedSiegelSeries.GlobalPrimeGunji
 public import RamifiedSiegelSeries.GlobalPrimeLevel
 public import RamifiedSiegelSeries.GlobalPrimitiveFE
+public import RamifiedSiegelSeries.GlobalSharpAll
+public import RamifiedSiegelSeries.GlobalSharpCompact
 public import RamifiedSiegelSeries.GlobalSiegelTwo
 public import RamifiedSiegelSeries.GlobalSiegelUniqueness
 public import RamifiedSiegelSeries.GlobalThetaCount

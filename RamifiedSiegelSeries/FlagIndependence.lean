@@ -63,7 +63,7 @@ theorem leading_general (hn : 0 < n) (hs : s ∈ domain n) (i j : Fin (n+1)) :
     Tendsto (fun t => (scale n t:ℂ)^(-s) * levelSeries p ω i (cuspRay j t) s)
       atTop (𝓝 (if j=i then 1 else 0)) := by
   have hs' : 0 < s.re := lt_of_le_of_lt (by positivity : (0:ℝ) ≤
-    (Fintype.card (Choice n):ℝ)/2) hs
+    ((n : ℝ)+1)/2) hs
   refine leading hω he hs' (fun g => summable (metric_pos g) hs) ?_ i j
   intro k g
   rw [levelSeries_cusp hω,cusp_even PadicInt.irreducible_p hω.unitParameter hω.tame hω.square

@@ -1,6 +1,6 @@
 module
 
-public import RamifiedSiegelSeries.GlobalSiegelDenominator
+public import RamifiedSiegelSeries.GlobalSharpConvergence
 public import RamifiedSiegelSeries.GlobalSiegelShift
 public import RamifiedSiegelSeries.FlagQuadraticGunji
 public import RamifiedSiegelSeries.GlobalPrimeEntire
@@ -62,6 +62,12 @@ theorem term_eq (s : ℂ) (c : Coset n) : z.term s c = (volSq c.out z.lift:ℂ)^
 theorem cosets (hn : 0 < n) {s : ℂ} (hs : s ∈ domain n) :
     series z.lift s = ∑' c, z.term s c := by
   simp only [term_eq,series_eq_cosets z.lift hn hs]
+
+/-- The classical normalized summands have the same exact domain. -/
+theorem classical_hasSum_iff (hn : 0 < n) (s : ℂ) :
+    HasSum (z.term s) (series z.lift s) ↔ ((n:ℝ)+1)/2 < s.re := by
+  rw [show z.term s = _ from funext (z.term_eq s)]
+  exact series_hasSum_iff hn z.lift s
 
 variable {p} {ω : ℚ_[p] → ℂ} (w : SiegelPoint 2) {s : ℂ}
 

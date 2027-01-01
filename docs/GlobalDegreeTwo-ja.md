@@ -31,7 +31,7 @@ $$
 
 ## 2. 収束域
 
-[全次数の評価](GlobalGunji-ja.md)を次数 2 に当てはめると実部が 8 を超える条件を得る。これを改善するため、順序付き Plücker 座標から五つの小行列式 $(A,B,C,D,E)$ を取る。等方性により六番目が $-B$ と分かり、Plücker 関係は
+[全次数の必要十分条件](GlobalConvergence-ja.md)から、次数 2 の絶対収束域は $\Re s>3/2$ と分かる。`domain_two_eq` は一般の `domain 2` と `domain₂` の一致を示す。次数 2 には、二次関係から十分性を直接導く別証明 `degree_two_absolute` もある。まず順序付き Plücker 座標から五つの小行列式 $(A,B,C,D,E)$ を取る。等方性により六番目が $-B$ と分かり、Plücker 関係は
 
 $$AE+B^2+CD=0$$
 

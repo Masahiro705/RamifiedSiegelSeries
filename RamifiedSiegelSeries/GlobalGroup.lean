@@ -18,7 +18,8 @@ open Matrix Complex
 
 variable {n : ℕ} (g : Sp n ℝ) {s : ℂ}
 
-def domain (n : ℕ) := {s : ℂ | (Fintype.card (Choice n) : ℝ)/2 < s.re}
+/-- Sharp right half-plane for the covolume-squared parameter in positive degree. -/
+def domain (n : ℕ) := {s : ℂ | ((n : ℝ)+1)/2 < s.re}
 
 def volSq (δ : Sp n ℤ) (g : Sp n ℝ) := (lower δ g * (lower δ g)ᵀ).det
 

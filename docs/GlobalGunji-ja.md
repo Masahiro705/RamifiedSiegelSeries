@@ -73,7 +73,7 @@ $$
 
 を与える。整数シンプレクティック群の左作用と直交シンプレクティック群の右作用で不変である。
 
-[GlobalSpherical](../RamifiedSiegelSeries/GlobalSpherical.lean) では絶対値 1 以下の重みつきで、$\Re s>(2n)^n/2$ の絶対収束、内部の縦帯上一様収束、正則性を証明した。整数座標空間全体で優評価した十分条件である。次数 2 ではさらに [GlobalQuadricSum](../RamifiedSiegelSeries/GlobalQuadricSum.lean) の二次関係による数え上げを用いて $\Re s>3/2$ まで示す。
+[GlobalSpherical](../RamifiedSiegelSeries/GlobalSpherical.lean) は絶対値 1 以下の固定した重みについて、$\Re s>(n+1)/2$ での絶対収束、内部の縦帯上の一様収束、正則性を与える。$n\ge 1$ の無重み級数については、[series_hasSum_iff](../RamifiedSiegelSeries/GlobalSharpConvergence.lean) によりこの条件は必要でもある。行列表示での指数は $2s$ になる。分母格子による個数評価、境界での発散、各カスプへの制限は[全次数の証明](GlobalConvergence-ja.md)を参照。
 
 [GlobalPluckerWeight](../RamifiedSiegelSeries/GlobalPluckerWeight.lean) の重みは $\gamma$ における標準切断の値である。`cusp_left` は $\Gamma_0^{(n)}(p)$ に対する変換則を、[GlobalParity](../RamifiedSiegelSeries/GlobalParity.lean) は向きを反転した寄与を与える。無限素点が球状なので、$\chi(-1)=-1$ では両向きが相殺する。この場合に非零の大域級数を得るには無限素点の重さも変更する必要がある。
 
